@@ -1,0 +1,12 @@
+/**
+ * Android app download, in one place.
+ *
+ * APK_URL always serves the newest GitHub release's "ArenaX.apk", so publishing a
+ * new release (keep the file name ArenaX.apk and mark it "Latest") updates every
+ * download button and the QR code with no code change.
+ *
+ * Only APP_VERSION is shown as text: bump it when you publish a new release.
+ */
+export const APK_URL = 'https://github.com/abuzarkhan1/ArenaX-Web/releases/latest/download/ArenaX.apk';
+export const APK_FILE = 'ArenaX.apk';
+export const APP_VERSION = '2.6.0';

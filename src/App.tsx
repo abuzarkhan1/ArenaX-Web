@@ -1,4 +1,4 @@
-﻿import { useEffect } from 'react';
+import { useEffect } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import SmoothScroll from './components/SmoothScroll';
@@ -70,7 +70,7 @@ export default function App() {
       <SmoothScroll />
       <a className="ax-skip" href="#main-content">Skip to content</a>
       <Navbar />
-      <main id="main-content" tabIndex={-1} className={location.pathname !== '/' ? 'ax-support-page' : undefined}>
+      <main id="main-content" tabIndex={-1}>
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/about" element={<About />} />

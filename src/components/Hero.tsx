@@ -1,77 +1,115 @@
 ﻿import { useLayoutEffect, useRef } from 'react';
-import { ArrowDown, ArrowUpRight, Download } from 'lucide-react';
+import { ArrowDown, Crosshair, Download, Smartphone, Swords, Users } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { trackDownload } from '../utils/analytics';
-import '../styles/redesign.css';
+const APK_URL = 'https://github.com/abuzarkhan1/ArenaX-Web/releases/download/v2.6/ArenaX.apk';
 
 gsap.registerPlugin(ScrollTrigger);
+
+
+
+const STRIP = [
+  { icon: Crosshair, label: 'Battle Royale', value: 'Bermuda', href: '#tournaments' },
+  { icon: Swords, label: 'Head to head', value: 'Clash Squad 4v4', href: '#tournaments' },
+  { icon: Users, label: 'Formats', value: 'Solo · Duo · Squad', href: '#tournaments' },
+  { icon: Smartphone, label: 'Android app', value: 'Version 2.6.0', href: '#download' },
+];
 
 export default function Hero() {
   const root = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
+
   useLayoutEffect(() => {
     const media = gsap.matchMedia();
     media.add('(prefers-reduced-motion: no-preference)', () => {
-      const context = gsap.context(() => {
-        gsap.from('[data-opening]', { y: 28, opacity: 0, duration: 0.9, stagger: 0.11, ease: 'power3.out' });
-        gsap.to('.ax-hero-art', { yPercent: 9, ease: 'none', scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: 0.8 } });
+      const ctx = gsap.context(() => {
+        gsap.from('[data-rise]', { y: 36, opacity: 0, duration: 0.9, stagger: 0.09, ease: 'power3.out' });
+        gsap.from('.ag-char--center', { y: 80, opacity: 0, duration: 1.1, ease: 'power3.out', delay: 0.15 });
+        gsap.from('.ag-char--left, .ag-char--right', { y: 60, opacity: 0, duration: 1.1, ease: 'power3.out', delay: 0.35 });
+        gsap.from('.ag-match, .ag-coin', { scale: 0.85, opacity: 0, duration: 0.8, ease: 'back.out(1.6)', delay: 0.8, stagger: 0.15 });
+        gsap.to('.ag-hero-bg img', { yPercent: 12, ease: 'none', scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true } });
       }, root);
-      return () => context.revert();
+      return () => ctx.revert();
     });
+
+    // Subtle parallax on the characters for mouse users
+    const el = stage.current;
+    if (el && window.matchMedia('(pointer: fine) and (prefers-reduced-motion: no-preference)').matches) {
+      const chars = el.querySelectorAll<HTMLElement>('[data-depth]');
+      const onMove = (e: PointerEvent) => {
+        const x = e.clientX / window.innerWidth - 0.5;
+        const y = e.clientY / window.innerHeight - 0.5;
+        chars.forEach((c) => {
+          const d = Number(c.dataset.depth);
+          gsap.to(c, { x: x * d, y: y * d * 0.4, duration: 0.8, ease: 'power2.out', overwrite: 'auto' });
+        });
+      };
+      window.addEventListener('pointermove', onMove, { passive: true });
+      return () => { window.removeEventListener('pointermove', onMove); media.revert(); };
+    }
     return () => media.revert();
   }, []);
 
-  useLayoutEffect(() => {
-    const arena = stage.current;
-    if (!arena || !window.matchMedia('(pointer: fine)').matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    const resetTilt = () => {
-      arena.style.setProperty('--tilt-x', '0deg');
-      arena.style.setProperty('--tilt-y', '0deg');
-    };
-    const moveArena = (event: PointerEvent) => {
-      const bounds = arena.getBoundingClientRect();
-      const x = ((event.clientX - bounds.left) / bounds.width - 0.5) * 2;
-      const y = ((event.clientY - bounds.top) / bounds.height - 0.5) * 2;
-      arena.style.setProperty('--tilt-x', `${x * 2.4}deg`);
-      arena.style.setProperty('--tilt-y', `${y * -2.2}deg`);
-    };
-
-    arena.addEventListener('pointermove', moveArena, { passive: true });
-    arena.addEventListener('pointerleave', resetTilt, { passive: true });
-    return () => {
-      arena.removeEventListener('pointermove', moveArena);
-      arena.removeEventListener('pointerleave', resetTilt);
-      resetTilt();
-    };
-  }, []);
-
   return (
-    <section ref={root} className="ax-opening" aria-labelledby="opening-title">
-      <div className="ax-hero-grid">
-        <div className="ax-hero-copy">
-          <p className="ax-kicker" data-opening><span /> PAKISTAN'S FREE FIRE BATTLEGROUND</p>
-          <h1 id="opening-title" className="ax-display" data-opening>READY<br />FOR THE<br /><span>ARENA?</span></h1>
-          <p className="ax-intro" data-opening>Find your format. Bring your squad. Make every match count on ArenaX.</p>
-          <div className="ax-actions" data-opening>
-            <a className="ax-button" href="https://github.com/abuzarkhan1/ArenaX-Web/releases/download/v2.6/ArenaX.apk" onClick={() => trackDownload('ArenaX.apk', 'Android', '2.6.0')}><Download size={17} /> Download for Android <ArrowUpRight size={18} /></a>
-            <a className="ax-text-link" href="#tournaments">Explore tournaments <ArrowDown size={16} /></a>
+    <section ref={root} className="ag-hero" aria-labelledby="hero-title">
+      <div className="ag-hero-bg" aria-hidden="true">
+        <img src="/art/bg-hero.webp" alt="" width="1600" height="1200" {...{ fetchpriority: "high" }} />
+      </div>
+
+      <div className="ag-hero-grid">
+        <div className="ag-hero-copy">
+          <span className="ag-eyebrow" data-rise>Pakistan's Free Fire battleground</span>
+          <h1 id="hero-title" data-rise>
+            <span>Ready for</span>
+            <span>the <span className="ag-hl">arena?</span></span>
+          </h1>
+          <p className="ag-hero-intro" data-rise>Find your format. Bring your squad. Make every match count on ArenaX.</p>
+          <div className="ag-hero-actions" data-rise>
+            <a className="ag-btn" href={APK_URL} onClick={() => trackDownload('ArenaX.apk', 'Android', '2.6.0')}>
+              <Download size={18} strokeWidth={2.5} /> Download for Android
+            </a>
+            <a className="ag-btn ag-btn--ghost" href="#tournaments">Explore tournaments <ArrowDown size={17} /></a>
           </div>
-          <div className="ax-platform-note" data-opening><span>01 / CHOOSE A FORMAT</span><span>02 / ENTER A MATCH</span><span>03 / PLAY TO WIN</span></div>
         </div>
-        <div ref={stage} className="ax-hero-stage" aria-label="Illustrative Free Fire character artwork">
-          <div className="ax-stage-top"><span>PLAYER FIELD / 001</span><span>ARENAX</span></div>
-          <span className="ax-stage-x" aria-hidden="true">X</span>
-          <div className="ax-stage-orbit" aria-hidden="true" />
-          <div className="ax-stage-platform" aria-hidden="true" />
-          <div className="ax-stage-module ax-stage-module-left" aria-hidden="true"><span>MODE / 01</span><strong>BATTLE ROYALE</strong><i /></div>
-          <div className="ax-stage-module ax-stage-module-right" aria-hidden="true"><span>MODE / 02</span><strong>CLASH SQUAD</strong><i /></div>
-          <img className="ax-hero-art" src="/artwork/orion-official.png" alt="Orion from Free Fire in the ArenaX hero composition" width="550" height="800" fetchPriority="high" />
-          <div className="ax-stage-bottom"><span>ENTER THE<br /><strong>BATTLEGROUND</strong></span><span className="ax-stage-cross" aria-hidden="true">+</span></div>
+
+        <div ref={stage} className="ag-hero-stage" aria-label="Free Fire characters Kelly, Alok and Hayato">
+          <div className="ag-hero-ring" aria-hidden="true" />
+          <div className="ag-hero-floor" aria-hidden="true" />
+          <img className="ag-char ag-char--left" data-depth="-14" src="/art/char-kelly.webp" alt="" width="417" height="695" />
+          <img className="ag-char ag-char--right" data-depth="-10" src="/art/char-hayato-yagami.webp" alt="" width="325" height="709" />
+          <img className="ag-char ag-char--center" data-depth="22" src="/art/char-alok.webp" alt="Alok from Free Fire" width="324" height="741" />
+
+          <div className="ag-float ag-coin" aria-hidden="true">
+            <i>AX</i>
+            <div>190 AX<small>Play wallet</small></div>
+          </div>
+
+          <div className="ag-float ag-match" aria-label="Example featured match card from the ArenaX app">
+            <div className="ag-match-top">
+              <span className="ag-chip ag-chip--gold">★ Featured</span>
+              <span className="ag-chip">Upcoming</span>
+            </div>
+            <h3>New Night BOOYAH</h3>
+            <div className="ag-match-tags"><span className="ag-chip">Duo</span><span className="ag-chip">Bermuda</span></div>
+            <div className="ag-match-stats">
+              <div><small>Prize pool</small><strong className="g">Rs 3,200</strong></div>
+              <div><small>Entry</small><strong>200 AX</strong></div>
+              <div><small>Slots</small><strong>0/20</strong></div>
+            </div>
+            <div className="ag-match-join"><span>JOIN</span><span>VIEW DETAILS</span></div>
+          </div>
         </div>
       </div>
-      <div className="ax-opening-rail"><span><i /> FREE FIRE TOURNAMENTS</span><a href="#tournaments">BATTLE ROYALE <ArrowUpRight size={14} /></a><a href="#tournaments">CLASH SQUAD 4V4 <ArrowUpRight size={14} /></a><a href="#how-it-works" className="ax-rail-scroll">HOW IT WORKS <ArrowDown size={14} /></a></div>
+
+      <nav className="ag-hero-strip" aria-label="Quick links">
+        {STRIP.map(({ icon: Icon, label, value, href }) => (
+          <a key={value} href={href}>
+            <span className="ag-tile"><Icon size={20} /></span>
+            <span><small>{label}</small><strong>{value}</strong></span>
+          </a>
+        ))}
+      </nav>
     </section>
   );
 }

@@ -2,10 +2,31 @@
 import { Link } from 'react-router-dom';
 
 const GUIDES = [
-  { number:'01', title:'Fair play', text:'Player conduct and competition rules.', href:'/fair-play', label:'Read policy', icon:ShieldCheck },
-  { number:'02', title:'Refunds', text:'Cancellations and entry balance terms.', href:'/refund-policy', label:'Refund policy', icon:FileText },
-  { number:'03', title:'Support', text:'Account, match, and payment questions.', href:'/contact', label:'Contact support', icon:MessageCircle },
+  { title: 'Fair play', text: 'Player conduct and competition rules.', href: '/fair-play', label: 'Read policy', icon: ShieldCheck },
+  { title: 'Refunds', text: 'Cancellations and entry balance terms.', href: '/refund-policy', label: 'Refund policy', icon: FileText },
+  { title: 'Support', text: 'Account, match, and payment questions.', href: '/contact', label: 'Contact support', icon: MessageCircle },
 ];
+
 export default function PlatformComparison() {
-  return <section id="comparison" className="ax-section ax-trust" aria-labelledby="trust-title"><div className="ax-section-heading"><div><h2 id="trust-title">Help and policies.</h2></div></div><div className="ax-trust-grid">{GUIDES.map(guide => {const Icon=guide.icon;return <article key={guide.number}><div className="ax-trust-top"><span>{guide.number}</span><Icon size={25} strokeWidth={1}/></div><h3>{guide.title}</h3><p>{guide.text}</p><Link to={guide.href}>{guide.label}<ArrowUpRight size={17}/></Link></article>;})}</div><Link className="ax-text-link" to="/terms">Terms <ArrowUpRight size={16}/></Link></section>;
+  return (
+    <section id="comparison" className="ag-section" aria-labelledby="trust-title">
+      <div className="ag-head">
+        <div>
+          <span className="ag-eyebrow">Play it fair</span>
+          <h2 id="trust-title" className="ag-h2">Help and <em>policies</em></h2>
+        </div>
+        <Link className="ag-link" to="/terms">Terms <ArrowUpRight size={17} /></Link>
+      </div>
+      <div className="ag-help">
+        {GUIDES.map(({ icon: Icon, ...g }) => (
+          <Link key={g.title} to={g.href} className="ag-card">
+            <span className="ag-tile"><Icon size={22} /></span>
+            <h3>{g.title}</h3>
+            <p>{g.text}</p>
+            <span className="ag-link">{g.label} <ArrowUpRight size={17} /></span>
+          </Link>
+        ))}
+      </div>
+    </section>
+  );
 }

@@ -9,4 +9,4 @@
  */
 export const APK_URL = 'https://github.com/abuzarkhan1/ArenaX-Web/releases/latest/download/ArenaX.apk';
 export const APK_FILE = 'ArenaX.apk';
-export const APP_VERSION = '2.6.0';
+export const APP_VERSION = '2.0';

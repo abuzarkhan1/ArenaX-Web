@@ -1,5 +1,5 @@
 ﻿import { useState } from 'react';
-import { ArrowUpRight, Crosshair, Swords } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { Reveal } from './primitives';
 
 const FORMATS = {
@@ -11,20 +11,47 @@ const FORMATS = {
 export default function TournamentModes() {
   const [format, setFormat] = useState<keyof typeof FORMATS>('squad');
   return (
-    <section id="tournaments" className="ax-section ax-competition" aria-labelledby="competition-title">
-      <div className="ax-section-heading"><div><h2 id="competition-title">Choose your arena.</h2></div></div>
-      <div className="ax-format-grid">
-        <Reveal className="ax-format ax-format-br">
-          <div className="ax-format-art" aria-hidden="true"><div className="ax-crosshair"><Crosshair strokeWidth={0.5} /></div><span className="ax-format-number">48</span><span className="ax-format-type">THE LAST TEAM STANDING.</span></div>
-          <div className="ax-format-content"><h3>Bermuda</h3>
-            <div className="ax-format-switch" role="group" aria-label="Bermuda team format">{(Object.keys(FORMATS) as (keyof typeof FORMATS)[]).map(key => <button key={key} type="button" aria-pressed={format === key} onClick={() => setFormat(key)}>{FORMATS[key].label}</button>)}</div>
-            <div aria-live="polite"><p className="ax-format-description">{FORMATS[format].description}</p><div className="ax-format-facts"><span>{FORMATS[format].teams}</span></div></div>
-            <a href="#download" className="ax-format-link">Find Bermuda matches in the app <ArrowUpRight size={19} /></a>
+    <section id="tournaments" className="ag-section" aria-labelledby="competition-title">
+      <div className="ag-head">
+        <div>
+          <span className="ag-eyebrow">Tournament feed</span>
+          <h2 id="competition-title" className="ag-h2">Choose your <em>arena</em></h2>
+        </div>
+        <p className="ag-lead">Two ways to compete. Pick a mode, check the entry and prize pool in the app, and lock your slot.</p>
+      </div>
+
+      <div className="ag-modes">
+        <Reveal className="ag-mode">
+          <img src="/art/bg-bermuda.webp" alt="" width="1600" height="1200" loading="lazy" />
+          <div className="ag-mode-top">
+            <div><span className="ag-chip ag-chip--green">Battle Royale</span><span className="ag-chip">Bermuda</span></div>
+          </div>
+          <div className="ag-mode-num" aria-hidden="true">48</div>
+          <h3>Bermuda</h3>
+          <div className="ag-seg" role="group" aria-label="Bermuda team format">
+            {(Object.keys(FORMATS) as (keyof typeof FORMATS)[]).map((key) => (
+              <button key={key} type="button" aria-pressed={format === key} onClick={() => setFormat(key)}>{FORMATS[key].label}</button>
+            ))}
+          </div>
+          <p aria-live="polite">{FORMATS[format].description}</p>
+          <div className="ag-mode-foot">
+            <span className="ag-chip">{FORMATS[format].teams}</span>
+            <a href="#download" className="ag-link">Find Bermuda matches <ArrowUpRight size={18} /></a>
           </div>
         </Reveal>
-        <Reveal className="ax-format ax-format-cs" delay={100}>
-          <div className="ax-format-art" aria-hidden="true"><div className="ax-clash-lines" /><Swords className="ax-swords" strokeWidth={0.6} /><span className="ax-format-number">4<span>v</span>4</span><span className="ax-format-type">ONE SQUAD. EVERY ROUND.</span></div>
-          <div className="ax-format-content"><h3>Clash Squad</h3><p className="ax-format-description">Two squads. Head-to-head rounds. Bring your four and make every call, trade, and comeback count.</p><div className="ax-format-facts"><span>4 players per squad</span></div><a href="#download" className="ax-format-link">Explore Clash Squad <ArrowUpRight size={19} /></a></div>
+
+        <Reveal className="ag-mode" delay={100}>
+          <img src="/art/bg-clash.webp" alt="" width="1600" height="1200" loading="lazy" />
+          <div className="ag-mode-top">
+            <div><span className="ag-chip ag-chip--gold">Head to head</span><span className="ag-chip">Clash Squad</span></div>
+          </div>
+          <div className="ag-mode-num" aria-hidden="true">4<small>v</small>4</div>
+          <h3>Clash Squad</h3>
+          <p>Two squads. Head-to-head rounds. Bring your four and make every call, trade, and comeback count.</p>
+          <div className="ag-mode-foot">
+            <span className="ag-chip">4 players per squad</span>
+            <a href="#download" className="ag-link">Explore Clash Squad <ArrowUpRight size={18} /></a>
+          </div>
         </Reveal>
       </div>
     </section>

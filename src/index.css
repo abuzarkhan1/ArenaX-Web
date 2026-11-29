@@ -4,13 +4,13 @@
 
 :root {
   /* Surfaces — canonical dark carbon architecture */
-  --bg-0: #0E0F0E;
+  --bg-0: #0F0F10;
   /* deepest: pinned scenes, media wells */
-  --bg-1: #121212;
+  --bg-1: #161616;
   /* page base canvas */
-  --bg-2: #171717;
+  --bg-2: #1E1E20;
   /* cards & panels */
-  --bg-3: #1E201F;
+  --bg-3: #252528;
   /* raised / hover */
   --bg-alt: #161616;
   /* alternating sections & footer */
@@ -97,7 +97,8 @@
 
   html,
   body {
-    overflow-x: hidden;
+    overflow-x: hidden; /* fallback for browsers without clip */
+    overflow-x: clip; /* clip, not hidden: hidden turns html/body into scroll containers and breaks position: sticky */
     max-width: 100%;
     background-color: var(--bg-1);
     color: var(--text-1);

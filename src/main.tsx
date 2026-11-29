@@ -14,10 +14,18 @@ import '@fontsource/inter/latin-600.css';
 import '@fontsource/source-code-pro/latin-400.css';
 import '@fontsource/source-code-pro/latin-500.css';
 import '@fontsource/source-code-pro/latin-600.css';
+import '@fontsource/inter/latin-700.css';
+import '@fontsource/inter/latin-800.css';
+import '@fontsource/barlow-condensed/latin-600.css';
+import '@fontsource/barlow-condensed/latin-700.css';
+import '@fontsource/barlow-condensed/latin-800.css';
 
 import App from './App.tsx';
 import './index.css';
+import './styles/redesign.css';
 import './styles/player-field.css';
+import './styles/arena.css';
+import './styles/arena-pages.css';
 import { initGA } from './utils/analytics';
 
 // Initialize GA4

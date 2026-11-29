@@ -1,4 +1,4 @@
-﻿import { useState, useEffect, useCallback, useId, useRef, type RefObject } from 'react';
+import { useState, useEffect, useCallback, useId, useRef, type RefObject } from 'react';
 import { useNavigate, useLocation, Link } from 'react-router-dom';
 import { ChevronRight, DownloadCloud } from 'lucide-react';
 import { AnimatePresence, MotionConfig, motion, useMotionValue, useMotionValueEvent } from 'motion/react';
@@ -255,7 +255,7 @@ export const Navbar = () => {
             className={cn(
               'relative mx-auto flex h-16 items-center justify-between gap-4 border transition-[max-width,transform,padding,border-radius,background-color,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none',
               condensed || mobileMenuOpen
-                ? 'translate-y-3 max-w-[960px] rounded-2xl border-white/[0.08] bg-[#121212]/80 pl-4 pr-2 shadow-[0_1px_2px_rgba(0,0,0,0.45),0_18px_48px_-16px_rgba(0,0,0,0.85)] backdrop-blur-xl'
+                ? 'translate-y-3 max-w-[960px] rounded-2xl border-white/[0.08] bg-[#161616]/85 pl-4 pr-2 shadow-[0_1px_2px_rgba(0,0,0,0.45),0_18px_48px_-16px_rgba(0,0,0,0.85)] backdrop-blur-xl'
                 : 'translate-y-1 max-w-[1200px] rounded-none border-transparent bg-transparent px-1 shadow-none'
             )}
           >
@@ -278,7 +278,7 @@ export const Navbar = () => {
                   className="h-[30px] w-[30px] object-contain"
                 />
               </span>
-              <span className="font-heading text-[1.06rem] font-bold tracking-[-0.02em] text-[#EDEDED]">
+              <span className="font-['Barlow_Condensed'] text-[1.6rem] font-extrabold uppercase leading-none tracking-[0.02em] text-[#F4F4F4]">
                 Arena<span className="text-[#3ECF8E]">X</span>
               </span>
             </Link>
@@ -294,10 +294,10 @@ export const Navbar = () => {
                     onClick={() => handleNavClick(item)}
                     aria-current={active ? 'page' : undefined}
                     className={cn(
-                      'whitespace-nowrap rounded-lg px-3 py-1.5 text-[13px] font-medium transition-colors duration-200',
+                      'whitespace-nowrap rounded-full px-3.5 py-2 text-[12px] font-bold uppercase tracking-[0.12em] transition-colors duration-200',
                       active
-                        ? 'text-[#EDEDED]'
-                        : 'text-[#A0A0A0] hover:bg-white/[0.05] hover:text-[#EDEDED]',
+                        ? 'bg-[#3ECF8E]/[0.1] text-[#3ECF8E]'
+                        : 'text-[#A1A1A6] hover:bg-white/[0.05] hover:text-[#F4F4F4]',
                       ring
                     )}
                   >
@@ -309,16 +309,14 @@ export const Navbar = () => {
 
             {/* Actions */}
             <div className="flex flex-shrink-0 items-center gap-1.5">
-              <Button
-                variant="primary"
-                size="sm"
+              <button
+                type="button"
                 onClick={handleDownloadClick}
-                icon={<DownloadCloud className="h-4 w-4" strokeWidth={1.75} />}
-                iconPosition="left"
-                className="hidden sm:inline-flex"
+                className="ag-btn ag-btn--sm ag-btn--nav hidden sm:inline-flex"
               >
+                <DownloadCloud className="h-4 w-4" strokeWidth={2.25} />
                 Download App
-              </Button>
+              </button>
 
               <button
                 type="button"

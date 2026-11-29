@@ -1,9 +1,9 @@
-﻿import { useLayoutEffect, useRef } from 'react';
+import { useLayoutEffect, useRef } from 'react';
 import { ArrowDown, Crosshair, Download, Smartphone, Swords, Users } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { trackDownload } from '../utils/analytics';
-const APK_URL = 'https://github.com/abuzarkhan1/ArenaX-Web/releases/download/v2.6/ArenaX.apk';
+import { APK_FILE, APK_URL, APP_VERSION } from '../data/app';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -13,7 +13,7 @@ const STRIP = [
   { icon: Crosshair, label: 'Battle Royale', value: 'Bermuda', href: '#tournaments' },
   { icon: Swords, label: 'Head to head', value: 'Clash Squad 4v4', href: '#tournaments' },
   { icon: Users, label: 'Formats', value: 'Solo · Duo · Squad', href: '#tournaments' },
-  { icon: Smartphone, label: 'Android app', value: 'Version 2.6.0', href: '#download' },
+  { icon: Smartphone, label: 'Android app', value: `Version ${APP_VERSION}`, href: '#download' },
 ];
 
 export default function Hero() {
@@ -66,7 +66,7 @@ export default function Hero() {
           </h1>
           <p className="ag-hero-intro" data-rise>Find your format. Bring your squad. Make every match count on ArenaX.</p>
           <div className="ag-hero-actions" data-rise>
-            <a className="ag-btn" href={APK_URL} onClick={() => trackDownload('ArenaX.apk', 'Android', '2.6.0')}>
+            <a className="ag-btn" href={APK_URL} onClick={() => trackDownload(APK_FILE, 'Android', APP_VERSION)}>
               <Download size={18} strokeWidth={2.5} /> Download for Android
             </a>
             <a className="ag-btn ag-btn--ghost" href="#tournaments">Explore tournaments <ArrowDown size={17} /></a>

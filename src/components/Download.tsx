@@ -1,7 +1,7 @@
-﻿import { Download as DownloadIcon } from 'lucide-react';
+import { Download as DownloadIcon } from 'lucide-react';
 import { QRCodeSVG } from 'qrcode.react';
 import { trackDownload } from '../utils/analytics';
-const APK_URL = 'https://github.com/abuzarkhan1/ArenaX-Web/releases/download/v2.6/ArenaX.apk';
+import { APK_FILE, APK_URL, APP_VERSION } from '../data/app';
 
 const INSTALL = [
   { title: 'Download the APK.', text: 'Open the download link on your Android phone.' },
@@ -19,11 +19,11 @@ export default function Download() {
           <h2 id="download-title" className="ag-h2">Get <em>ArenaX</em></h2>
           <p className="ag-lead">Tournaments, wallet, leaderboard and your squad, all in one app.</p>
           <div className="ag-hero-actions">
-            <a className="ag-btn" href={APK_URL} onClick={() => trackDownload('ArenaX.apk', 'Android', '2.6.0')}>
+            <a className="ag-btn" href={APK_URL} onClick={() => trackDownload(APK_FILE, 'Android', APP_VERSION)}>
               <DownloadIcon size={18} strokeWidth={2.5} /> Download Android APK
             </a>
           </div>
-          <div className="ag-download-meta"><span className="ag-chip ag-chip--green">Android</span><span className="ag-chip">Version 2.6.0</span></div>
+          <div className="ag-download-meta"><span className="ag-chip ag-chip--green">Android</span><span className="ag-chip">Version {APP_VERSION}</span></div>
           <details className="ag-install">
             <summary>Installation help</summary>
             <ol>

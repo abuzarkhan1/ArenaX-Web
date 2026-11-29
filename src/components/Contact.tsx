@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Mail, MessageSquare, Clock, Send, CheckCircle2, AlertCircle } from 'lucide-react';
 import { SEO } from './SEO';
 import PageHero from './page/PageHero';
+import { SITE_URL } from '../data/app';
 
 const CHANNELS = [
   { icon: Mail, label: 'Email Support', value: 'arenasupport@gmail.com', href: 'mailto:arenasupport@gmail.com' },
@@ -57,7 +58,7 @@ export const Contact = () => {
       <SEO
         title="Contact ArenaX - Official Esports Helpdesk"
         description="Get in touch with the official ArenaX tournament team. 24/7 support for Free Fire match inquiries, deposit assistance, and guild partnerships."
-        canonical="https://marenax.site/contact"
+        canonical={`${SITE_URL}/contact`}
       />
       <PageHero crumb="Contact" title="Get in" highlight="Touch" image="/art/bg-contact.webp"
         subtitle="Have questions about a Free Fire tournament, need deposit assistance, or interested in organizing community scrims? We are here to help." />

@@ -1,8 +1,9 @@
-﻿import { useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, Plus, Search, MessageCircle } from 'lucide-react';
 import { SEO } from './SEO';
 import PageHero from './page/PageHero';
+import { SITE_URL } from '../data/app';
 
 const QUESTIONS = [
   { category: 'Getting started', q: 'What is ArenaX?', a: 'ArenaX is a Free Fire tournament platform for mobile players in Pakistan. Explore Bermuda Battle Royale and Clash Squad formats, review match details, and participate through the Android app.' },
@@ -25,7 +26,7 @@ export default function FAQ() {
 
   return (
     <>
-      <SEO title="ArenaX Help | Frequently asked questions" description="Find help with ArenaX installation, tournaments, wallets, results and organizing." canonical="https://marenax.site/faq" />
+      <SEO title="ArenaX Help | Frequently asked questions" description="Find help with ArenaX installation, tournaments, wallets, results and organizing." canonical={`${SITE_URL}/faq`} />
       <PageHero crumb="Player support" title="A clear answer." highlight="A better start." image="/art/bg-faq.webp"
         subtitle="Installation, matches, wallets and organizing. Search or pick a topic." />
 

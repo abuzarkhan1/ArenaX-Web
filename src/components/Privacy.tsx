@@ -1,5 +1,6 @@
 import { Lock } from 'lucide-react';
 import LegalPage, { LegalList, SupportMail, type LegalSection } from './page/LegalPage';
+import { SITE_URL } from '../data/app';
 
 const SECTIONS: LegalSection[] = [
   {
@@ -39,7 +40,7 @@ export const Privacy = () => (
     seo={{
       title: 'Privacy Policy - ArenaX Esports Platform',
       description: 'Learn how ArenaX collects, protects, and handles player data, Free Fire UIDs, and payment records.',
-      canonical: 'https://marenax.site/privacy',
+      canonical: `${SITE_URL}/privacy`,
     }}
     crumb="Privacy Policy"
     title="Privacy"

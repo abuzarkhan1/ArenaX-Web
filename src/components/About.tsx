@@ -1,7 +1,8 @@
-﻿import { Link } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { ArrowUpRight, Crosshair, Users, ShieldCheck } from 'lucide-react';
 import { SEO } from './SEO';
 import PageHero from './page/PageHero';
+import { SITE_URL } from '../data/app';
 
 const PILLARS = [
   { icon: Crosshair, title: 'Competition with purpose.', text: 'Bermuda Battle Royale and Clash Squad offer different ways to play. Choose the format that fits your team.' },
@@ -17,7 +18,7 @@ const MODES = [
 export default function About() {
   return (
     <>
-      <SEO title="About ArenaX | Built for the competition" description="Meet ArenaX, a Free Fire tournament platform for mobile players in Pakistan." canonical="https://marenax.site/about" />
+      <SEO title="About ArenaX | Built for the competition" description="Meet ArenaX, a Free Fire tournament platform for mobile players in Pakistan." canonical={`${SITE_URL}/about`} />
       <PageHero crumb="About" title="For the players." highlight="For the next match." image="/art/bg-about.webp"
         subtitle="ArenaX brings Free Fire competition into one place for mobile players in Pakistan. Find a format, prepare your squad, and follow your match from entry to result." />
 

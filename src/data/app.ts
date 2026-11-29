@@ -1,3 +1,6 @@
+/** Public website address, used for canonical and social links. */
+export const SITE_URL = 'https://getarenax.com';
+
 /**
  * Android app download, in one place.
  *

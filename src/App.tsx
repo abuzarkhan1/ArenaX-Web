@@ -26,6 +26,7 @@ import Footer from './components/Footer';
 import WhatsAppButton from './components/WhatsAppButton';
 import { SEO } from './components/SEO';
 import { logPageView } from './utils/analytics';
+import { SITE_URL } from './data/app';
 
 const HomePage = () => {
   return (
@@ -33,7 +34,7 @@ const HomePage = () => {
       <SEO
         title="ArenaX | Free Fire Tournaments in Pakistan"
         description="Explore Free Fire competition with ArenaX. Discover Bermuda Battle Royale and Clash Squad formats, understand the match journey, and download the Android app."
-        canonical="https://marenax.site/"
+        canonical={`${SITE_URL}/`}
       />
       <Hero />
 

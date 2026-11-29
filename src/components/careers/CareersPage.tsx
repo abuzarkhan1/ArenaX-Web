@@ -2,6 +2,7 @@ import { ArrowUpRight, Briefcase, Mail, MapPin, Plus, Rocket, Shield, Users } fr
 import { SEO } from '../SEO';
 import PageHero from '../page/PageHero';
 import { CAREERS_EMAIL, JOBS, applyHref } from '../../data/jobs';
+import { SITE_URL } from '../../data/app';
 
 const WHY = [
   { icon: Rocket, title: 'Build from day one', text: 'A small team means your work ships fast and players feel it straight away.' },
@@ -21,7 +22,7 @@ export default function CareersPage() {
       <SEO
         title="Careers | ArenaX"
         description="Join the ArenaX team. Open roles in engineering, tournament operations and community for Pakistan's Free Fire tournament platform."
-        canonical="https://marenax.site/careers"
+        canonical={`${SITE_URL}/careers`}
       />
       <PageHero crumb="Careers" title="Build the arena" highlight={<><br />with us.</>} image="/art/bg-organizer.webp"
         subtitle="ArenaX runs Free Fire tournaments for players across Pakistan. We are a small team looking for people who love competitive gaming and want to build something big.">

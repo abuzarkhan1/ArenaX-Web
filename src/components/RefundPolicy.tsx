@@ -1,5 +1,6 @@
 import { RefreshCw } from 'lucide-react';
 import LegalPage, { SupportMail, type LegalSection } from './page/LegalPage';
+import { SITE_URL } from '../data/app';
 
 const SECTIONS: LegalSection[] = [
   {
@@ -30,7 +31,7 @@ export const RefundPolicy = () => (
     seo={{
       title: '100% Refund Policy - ArenaX Esports Platform',
       description: 'ArenaX 100% Automated Cancellation Refund Policy. Learn how entry fee refunds and cancelled matches are handled.',
-      canonical: 'https://marenax.site/refund-policy',
+      canonical: `${SITE_URL}/refund-policy`,
     }}
     crumb="Refund Policy"
     title="100% Refund"

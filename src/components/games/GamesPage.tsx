@@ -5,6 +5,7 @@ import { SEO } from '../SEO';
 import { GAMES, type Game } from '../../data/games';
 import GameCard from './GameCard';
 import { suggestGameUrl } from './links';
+import { SITE_URL } from '../../data/app';
 
 const FILTERS: { label: string; test: (g: Game) => boolean }[] = [
   { label: 'All games', test: () => true },
@@ -30,7 +31,7 @@ export default function GamesPage() {
       <SEO
         title="Games | ArenaX Esports Tournament Platform"
         description="Explore the games on ArenaX. Free Fire tournaments are live now, with PUBG Mobile, Call of Duty: Mobile, Wild Rift, VALORANT, Counter-Strike 2 and League of Legends on the roadmap."
-        canonical="https://marenax.site/games"
+        canonical={`${SITE_URL}/games`}
       />
 
       <header className="ag-games-hero">

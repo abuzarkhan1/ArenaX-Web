@@ -1,5 +1,6 @@
 import { ShieldAlert } from 'lucide-react';
 import LegalPage, { LegalList, type LegalSection } from './page/LegalPage';
+import { SITE_URL } from '../data/app';
 
 const SECTIONS: LegalSection[] = [
   {
@@ -44,7 +45,7 @@ export const Terms = () => (
     seo={{
       title: 'Terms & Conditions - ArenaX Esports Platform',
       description: 'Review the official Terms & Conditions governing player participation, wallet usage, and tournaments on the ArenaX platform.',
-      canonical: 'https://marenax.site/terms',
+      canonical: `${SITE_URL}/terms`,
     }}
     crumb="Terms & Conditions"
     title="Terms &"

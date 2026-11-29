@@ -1,5 +1,6 @@
 import { Scan, Smartphone } from 'lucide-react';
 import LegalPage, { type LegalSection } from './page/LegalPage';
+import { SITE_URL } from '../data/app';
 
 const SECTIONS: LegalSection[] = [
   {
@@ -31,7 +32,7 @@ export const FairPlay = () => (
     seo={{
       title: 'Zero-Tolerance Fair Play - ArenaX Esports Platform',
       description: 'ArenaX Fair Play and Anti-Cheat Policy. Learn about our emulator restrictions, UID validation, and permanent hardware bans.',
-      canonical: 'https://marenax.site/fair-play',
+      canonical: `${SITE_URL}/fair-play`,
     }}
     crumb="Fair Play"
     title="Fair Play"

@@ -4,7 +4,7 @@ Allow: /
 Disallow: /api/
 
 # Sitemap location
-Sitemap: https://marenax.site/sitemap.xml
+Sitemap: https://getarenax.com/sitemap.xml
 
 # Crawl-delay for bots
 Crawl-delay: 1

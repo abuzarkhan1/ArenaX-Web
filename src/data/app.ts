@@ -1,3 +1,6 @@
+/** Public website address, used for canonical and social links. */
+export const SITE_URL = 'https://getarenax.com';
+
 /**
  * Android app download, in one place.
  *
@@ -7,6 +10,6 @@
  *
  * Only APP_VERSION is shown as text: bump it when you publish a new release.
  */
-export const APK_URL = 'https://github.com/abuzarkhan1/ArenaX-Web/releases/latest/download/ArenaX.apk';
+export const APK_URL = 'https://github.com/muhammadminhas-1/ArenaX-Web/releases/latest/download/ArenaX.apk';
 export const APK_FILE = 'ArenaX.apk';
 export const APP_VERSION = '2.0';

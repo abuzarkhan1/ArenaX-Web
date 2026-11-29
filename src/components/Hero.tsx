@@ -95,7 +95,7 @@ export default function Hero() {
             <div className="ag-match-stats">
               <div><small>Prize pool</small><strong className="g">Rs 3,200</strong></div>
               <div><small>Entry</small><strong>200 AX</strong></div>
-              <div><small>Slots</small><strong>0/20</strong></div>
+              <div><small>Slots</small><strong>19/20</strong></div>
             </div>
             <div className="ag-match-join"><span>JOIN</span><span>VIEW DETAILS</span></div>
           </div>

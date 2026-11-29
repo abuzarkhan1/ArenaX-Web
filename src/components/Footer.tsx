@@ -1,7 +1,7 @@
-﻿import { Link } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { ArrowUp, ArrowUpRight } from 'lucide-react';
 
-const NAV = [['About', '/about'], ['FAQs', '/faq'], ['Support', '/contact']];
+const NAV = [['Games', '/games'], ['About', '/about'], ['Careers', '/careers'], ['FAQs', '/faq'], ['Support', '/contact']];
 const LEGAL = [['Terms', '/terms'], ['Privacy', '/privacy'], ['Refunds', '/refund-policy'], ['Fair play', '/fair-play']];
 const SOCIAL = [
   ['Instagram', 'https://www.instagram.com/arenaxbattlefield'],

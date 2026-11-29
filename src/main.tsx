@@ -26,6 +26,7 @@ import './styles/redesign.css';
 import './styles/player-field.css';
 import './styles/arena.css';
 import './styles/arena-pages.css';
+import './styles/arena-games.css';
 import { initGA } from './utils/analytics';
 
 // Initialize GA4

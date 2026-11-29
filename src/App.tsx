@@ -15,6 +15,8 @@ import ScoutRewards from './components/ScoutRewards';
 import Download from './components/Download';
 import About from './components/About';
 import FAQ from './components/FAQ';
+import GamesPage from './components/games/GamesPage';
+import CareersPage from './components/careers/CareersPage';
 import Contact from './components/Contact';
 import Terms from './components/Terms';
 import Privacy from './components/Privacy';
@@ -74,6 +76,8 @@ export default function App() {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/about" element={<About />} />
+          <Route path="/games" element={<GamesPage />} />
+          <Route path="/careers" element={<CareersPage />} />
           <Route path="/faq" element={<FAQ />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/terms" element={<Terms />} />

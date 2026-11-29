@@ -65,6 +65,33 @@ for char in HEADS:
     im = Image.open(src).convert('RGB')
     save(im.resize((96, 96), Image.LANCZOS), ART / 'heads' / f'{char.split("-", 1)[1]}.webp', 80)
 
+# Explore Games page: publisher artwork from design-assets/games (see SOURCES.md there)
+GAMES_SRC = ROOT / 'design-assets' / 'games'
+GAMES_OUT = ROOT / 'public' / 'games'
+GAMES_OUT.mkdir(parents=True, exist_ok=True)
+# slug -> (crop box as fractions of the cover, or None; render logo in white?)
+GAMES = {
+    'pubg-mobile': (None, False),
+    'codm': ((0, 0, 1, 0.5), False),  # crop above the logo baked into the share image
+    'cs2': (None, True),
+    'valorant': (None, True),
+    'wild-rift': (None, False),
+    'lol': (None, False),
+}
+for slug, (crop, white_logo) in GAMES.items():
+    cover = Image.open(GAMES_SRC / f'{slug}-cover.jpg').convert('RGB')
+    if crop:
+        w, h = cover.size
+        cover = cover.crop((int(crop[0] * w), int(crop[1] * h), int(crop[2] * w), int(crop[3] * h)))
+    cover.thumbnail((1200, 900), Image.LANCZOS)
+    save(cover, GAMES_OUT / f'{slug}.webp', 76)
+    logo = Image.open(GAMES_SRC / f'{slug}-logo.png').convert('RGBA')
+    logo = logo.crop(logo.getbbox())
+    if white_logo:
+        logo = Image.merge('RGBA', (*Image.new('RGB', logo.size, (255, 255, 255)).split(), logo.getchannel('A')))
+    logo.thumbnail((520, 220), Image.LANCZOS)
+    save(logo, GAMES_OUT / f'{slug}-logo.webp', 88)
+
 # App screenshots: status bar (top 70px) crop, 600px wide
 SCREENS = {
     'player/01-home.webp': 'home',

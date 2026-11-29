@@ -17,6 +17,7 @@ const NAV_ITEMS: NavItem[] = [
   { id: 'tournaments', label: 'Tournaments', isSection: true },
   { id: 'organizers', label: 'Organizers', isSection: true },
   { id: 'how-it-works', label: 'How It Works', isSection: true },
+  { id: 'games', label: 'Games', path: '/games' },
   { id: 'faq', label: 'FAQs', path: '/faq' },
 ];
 

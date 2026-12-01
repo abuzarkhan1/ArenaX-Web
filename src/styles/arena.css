@@ -71,10 +71,6 @@
 /* ---------- Wallet ---------- */
 
 /* ---------- How it works ---------- */
-.ag-pills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
-.ag-pills a { display: inline-flex; align-items: center; gap: 10px; padding: 12px 18px; border-radius: 999px; background: var(--ag-card); border: 1px solid var(--ag-line-2); color: var(--ag-text); font-weight: 600; font-size: 14px; transition: border-color 0.2s; }
-.ag-pills a:hover { border-color: rgba(62, 207, 142, 0.5); }
-.ag-pills svg { color: var(--ag-green); }
 
 /* ---------- Organizers ---------- */
 

@@ -1,4 +1,4 @@
-﻿import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform, type MotionValue } from 'motion/react';
 import { ChevronRight } from 'lucide-react';
 import { AndroidPhone, FadingScreen } from '@/components/ui/android-phone';
@@ -89,11 +89,15 @@ function MobileShowcase() {
           <div className="pointer-events-none absolute left-1/2 top-1/2 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(62,207,142,0.16),transparent_65%)]" aria-hidden="true" />
           <h2 id="journey-title" className="relative text-xl font-semibold tracking-[-0.03em] text-[#F4F4F4]"><span className="font-medium text-[#F4F4F4]/55">Inside</span> the app</h2>
 
-          <div className="relative min-h-[112px] w-full" aria-live="polite">
+          {/* Room for the longest step text (two-line title) so the phone never moves under it */}
+          <div className="relative min-h-[150px] w-full shrink-0" aria-live="polite">
             <StepText active={active} reduce={reduce} center />
           </div>
 
-          <Phone active={active} reduce={reduce} className="w-[min(250px,calc((100svh-290px)*0.45))]" />
+          {/* The phone takes whatever height is left and sizes itself to it */}
+          <div className="relative flex min-h-0 w-full flex-1 items-start justify-center [container-type:size]">
+            <Phone active={active} reduce={reduce} className="w-[min(260px,calc((100cqh-46px)*0.463))]" />
+          </div>
 
           {/* Progress: one segment per screen; tap to jump */}
           <div className="relative mt-1 grid w-full max-w-xs grid-cols-4 gap-2" role="tablist" aria-label="App screens">
@@ -165,7 +169,7 @@ function DesktopShowcase() {
   return (
     <section className="relative px-5 text-[#F4F4F4] sm:px-6" id="app-showcase" aria-labelledby="journey-title">
       <div ref={track} style={{ height: `${CHAPTERS.length * 75 + 25}svh` }}>
-        <div className="sticky top-0 flex h-[100svh] items-center pb-6 pt-[88px]">
+        <div className="sticky top-0 flex h-[100svh] items-center pb-4 pt-[80px]">
           <div className="pointer-events-none absolute left-1/2 top-1/2 h-[560px] w-[560px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(62,207,142,0.16),transparent_65%)]" aria-hidden="true" />
 
           <div className="relative mx-auto grid w-full max-w-6xl grid-cols-[1fr_auto] items-stretch gap-12 lg:grid-cols-[1fr_auto_1fr] lg:gap-16">
@@ -184,7 +188,7 @@ function DesktopShowcase() {
             </div>
 
             {/* Phone: sized to fit the screen height */}
-            <Phone active={active} reduce={reduce} className="w-[min(270px,calc((100svh-170px)*0.44))]" />
+            <Phone active={active} reduce={reduce} className="w-[min(340px,calc((100svh-150px)*0.463))]" />
 
             {/* Steps: a column exactly as tall as the phone */}
             <div className="hidden flex-col gap-2 lg:flex" role="tablist" aria-label="App screens">

@@ -1,7 +1,6 @@
 import { useRef } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from 'motion/react';
-import { ArrowUpRight, FileText, MessageCircle, ShieldCheck } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { ArrowUpRight } from 'lucide-react';
 
 const STEPS = [
   {
@@ -71,7 +70,7 @@ export default function HowItWorks() {
   const { scrollYProgress } = useScroll({ target: list, offset: ['start start', 'end end'] });
 
   return (
-    <section id="how-it-works" className="relative isolate scroll-mt-20 px-5 py-20 text-[#F4F4F4] sm:px-6 md:py-28" aria-labelledby="start-title">
+    <section id="how-it-works" className="relative isolate scroll-mt-20 px-5 pb-6 pt-20 text-[#F4F4F4] sm:px-6 md:pb-8 md:pt-28" aria-labelledby="start-title">
       <div className="mx-auto mb-12 flex max-w-5xl flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <h2 id="start-title" className="text-[2.4rem] font-semibold leading-[1.04] tracking-[-0.04em] sm:text-5xl lg:text-[3.4rem]"><span className="font-medium text-[#F4F4F4]/55">How</span> it works</h2>
         <a className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-[#3ECF8E] transition-colors hover:text-[#8AF0C0]" href="#download">Get the app <ArrowUpRight size={17} /></a>
@@ -82,12 +81,6 @@ export default function HowItWorks() {
           <StepCard key={step.title} step={step} i={i} progress={scrollYProgress} reduce={reduce} />
         ))}
       </ol>
-
-      <nav className="ag-pills" aria-label="Help and policies">
-        <Link to="/fair-play"><ShieldCheck size={18} />Fair play</Link>
-        <Link to="/refund-policy"><FileText size={18} />Refunds</Link>
-        <Link to="/contact"><MessageCircle size={18} />Support</Link>
-      </nav>
     </section>
   );
 }

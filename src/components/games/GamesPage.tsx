@@ -6,6 +6,8 @@ import { SEO } from '../SEO';
 import { seoFor } from '../../data/seo';
 import { GAMES, STATUS_LABEL } from '../../data/games';
 import { suggestGameUrl } from './links';
+import WorldwideSection from './WorldwideSection';
+import RoadmapHub from './RoadmapHub';
 import { cn } from '@/lib/utils';
 
 const ease = [0.16, 1, 0.3, 1] as const;
@@ -142,7 +144,7 @@ export default function GamesPage() {
           <nav aria-label="Breadcrumb" className="ag-crumb">
             <Link to="/">ArenaX</Link>
             <span aria-hidden="true">/</span>
-            <span aria-current="page">Games</span>
+            <span aria-current="page">Roadmap</span>
           </nav>
           <h1 id="games-title" className="mt-4 text-[2.7rem] leading-[1.02] tracking-[-0.04em] sm:text-6xl lg:text-[3.9rem]">
             <span className="font-medium text-[#F4F4F4]/55">Games on</span>{' '}
@@ -174,6 +176,10 @@ export default function GamesPage() {
           </AnimatePresence>
         </div>
       </section>
+
+      <WorldwideSection />
+
+      <RoadmapHub />
 
       <section className="relative isolate bg-[#0F0F10] px-5 py-20 text-[#F4F4F4] sm:px-6 md:py-28" aria-labelledby="games-suggest-title">
         <div className="pointer-events-none absolute inset-0 -z-10 opacity-[0.05] [background-image:linear-gradient(rgba(255,255,255,0.6)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.6)_1px,transparent_1px)] [background-size:56px_56px] [mask-image:radial-gradient(60%_60%_at_50%_40%,black,transparent)]" aria-hidden="true" />

@@ -3,20 +3,18 @@ import { Routes, Route, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import SmoothScroll from './components/SmoothScroll';
 import Hero from './components/Hero';
-import ArenaFilm from './components/ArenaFilm';
 import AppExperienceShowcase from './components/AppExperienceShowcase';
 import TournamentModes from './components/TournamentModes';
 import WalletSection from './components/WalletSection';
 import LeaderboardTiers from './components/LeaderboardTiers';
 import OrganizerProgram from './components/OrganizerProgram';
 import HowItWorks from './components/HowItWorks';
-import PlatformComparison from './components/PlatformComparison';
-import ScoutRewards from './components/ScoutRewards';
 import Download from './components/Download';
 import About from './components/About';
 import FAQ from './components/FAQ';
 import GamesPage from './components/games/GamesPage';
 import CareersPage from './components/careers/CareersPage';
+import OrganizersPage from './components/organizers/OrganizersPage';
 import Contact from './components/Contact';
 import Terms from './components/Terms';
 import Privacy from './components/Privacy';
@@ -25,21 +23,16 @@ import FairPlay from './components/FairPlay';
 import Footer from './components/Footer';
 import WhatsAppButton from './components/WhatsAppButton';
 import { SEO } from './components/SEO';
+import { seoFor } from './data/seo';
 import { logPageView } from './utils/analytics';
-import { SITE_URL } from './data/app';
 
 const HomePage = () => {
   return (
     <>
-      <SEO
-        title="ArenaX | Free Fire Tournaments in Pakistan"
-        description="Explore Free Fire competition with ArenaX. Discover Bermuda Battle Royale and Clash Squad formats, understand the match journey, and download the Android app."
-        canonical={`${SITE_URL}/`}
-      />
+      <SEO {...seoFor('/')} />
       <Hero />
 
       <TournamentModes />
-      <ArenaFilm />
       <AppExperienceShowcase />
 
       <LeaderboardTiers />
@@ -49,10 +42,6 @@ const HomePage = () => {
       <HowItWorks />
 
       <OrganizerProgram />
-
-      <PlatformComparison />
-
-      <ScoutRewards />
 
       <Download />
     </>
@@ -69,7 +58,13 @@ export default function App() {
   }, [location.pathname]);
 
   return (
-    <div className="min-h-screen bg-bg-1 text-text-1">
+    <div className="relative isolate min-h-screen bg-[#0B0D0C] text-text-1">
+      {/* One background for every page: a faint grid that stays put while the content scrolls over it,
+          so sections read as one continuous page instead of separate boxes */}
+      <div
+        className="pointer-events-none fixed inset-0 -z-10 opacity-[0.045] [background-image:linear-gradient(rgba(255,255,255,0.6)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.6)_1px,transparent_1px)] [background-size:56px_56px] [mask-image:radial-gradient(90%_80%_at_50%_40%,black,transparent)]"
+        aria-hidden="true"
+      />
       <SmoothScroll />
       <a className="ax-skip" href="#main-content">Skip to content</a>
       <Navbar />
@@ -78,6 +73,7 @@ export default function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/about" element={<About />} />
           <Route path="/games" element={<GamesPage />} />
+          <Route path="/organizers" element={<OrganizersPage />} />
           <Route path="/careers" element={<CareersPage />} />
           <Route path="/faq" element={<FAQ />} />
           <Route path="/contact" element={<Contact />} />

@@ -1,0 +1,57 @@
+{
+  "/": {
+    "title": "ArenaX | Free Fire Tournaments in Pakistan",
+    "description": "Play Free Fire tournaments in Pakistan on the ArenaX Android app. Bermuda and Clash Squad custom rooms, entries in AX (1 AX = 1 PKR), and prize money you can withdraw.",
+    "crumb": "Home"
+  },
+  "/organizers": {
+    "title": "Host Free Fire Tournaments | ArenaX Organizers",
+    "description": "Create Free Fire tournaments in the ArenaX app, run the custom room, and earn 0 to 20% of the entry fees in a separate organizer balance.",
+    "crumb": "Organizers"
+  },
+  "/games": {
+    "title": "Games on ArenaX | Free Fire Tournaments Live Now",
+    "description": "Free Fire tournaments are live on ArenaX. PUBG Mobile, Call of Duty: Mobile, Wild Rift, VALORANT, Counter-Strike 2 and League of Legends are on the roadmap.",
+    "crumb": "Games"
+  },
+  "/about": {
+    "title": "About ArenaX | Free Fire Tournament App for Pakistan",
+    "description": "ArenaX is an Android app for Free Fire tournaments in Pakistan. Players pay entries in AX, organizers run the matches, and winners withdraw their prize money.",
+    "crumb": "About"
+  },
+  "/faq": {
+    "title": "ArenaX FAQ | Free Fire Tournament Help",
+    "description": "Answers about ArenaX: installing the APK, joining your first Free Fire match, the Play and Winning wallets, refunds, results and becoming an organizer.",
+    "crumb": "FAQ"
+  },
+  "/contact": {
+    "title": "Contact ArenaX | Email and WhatsApp Support",
+    "description": "Email or WhatsApp the ArenaX team about a Free Fire match, a payment, or hosting tournaments.",
+    "crumb": "Contact"
+  },
+  "/careers": {
+    "title": "Careers at ArenaX | Esports Jobs in Pakistan",
+    "description": "Join the ArenaX team. Open roles in engineering, tournament operations and community for Pakistan's Free Fire tournament platform.",
+    "crumb": "Careers"
+  },
+  "/terms": {
+    "title": "Terms and Conditions | ArenaX",
+    "description": "The terms for using ArenaX: who can play, account security, and what gets you banned.",
+    "crumb": "Terms"
+  },
+  "/privacy": {
+    "title": "Privacy Policy | ArenaX",
+    "description": "What player data ArenaX collects, what it is used for, and how to have it deleted.",
+    "crumb": "Privacy"
+  },
+  "/refund-policy": {
+    "title": "Refund Policy | ArenaX",
+    "description": "When ArenaX refunds your tournament entry fee: cancelled matches, room server problems, and leaving a match early.",
+    "crumb": "Refund policy"
+  },
+  "/fair-play": {
+    "title": "Fair Play Rules | ArenaX",
+    "description": "ArenaX fair play rules: no emulators, play with your registered Free Fire UID, no edited screenshots, and no cheating.",
+    "crumb": "Fair play"
+  }
+}

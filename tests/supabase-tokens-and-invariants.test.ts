@@ -353,7 +353,7 @@ describe('Supabase Design Tokens & Requirement Invariants Suite', () => {
       const contact = readProjectFile('src/components/Contact.tsx');
       assert.ok(contact.includes('Get in') && contact.includes('Touch'), 'Contact headline preserved');
       assert.ok(contact.includes('arenasupport@gmail.com'), 'Support email preserved');
-      assert.ok(contact.includes('+92 336 7135319'), 'WhatsApp phone preserved');
+      assert.ok(contact.includes('+92 316 9503739'), 'WhatsApp phone preserved');
       assert.ok(contact.includes('Send Direct Message'), 'Form title preserved');
 
       const terms = readProjectFile('src/components/Terms.tsx');
@@ -380,7 +380,7 @@ describe('Supabase Design Tokens & Requirement Invariants Suite', () => {
       assert.ok(footer.includes('arenasupport@gmail.com'), 'Footer email preserved');
 
       const whatsapp = readProjectFile('src/components/WhatsAppButton.tsx');
-      assert.ok(whatsapp.includes('+923367135319'), 'WhatsApp phone number preserved');
+      assert.ok(whatsapp.includes('+923169503739'), 'WhatsApp phone number preserved');
       assert.ok(whatsapp.includes('data-testid="whatsapp-button"'), 'WhatsApp testid preserved');
     });
   });

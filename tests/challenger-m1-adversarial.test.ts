@@ -252,7 +252,7 @@ describe('Adversarial Challenger Suite: Milestone 1 (Navigation, Chrome & Primit
 
     it('verifies WhatsApp wa.me link target number and parameters', () => {
       assert.ok(whatsappSrc.includes('https://wa.me/'));
-      assert.ok(whatsappSrc.includes('+923367135319'));
+      assert.ok(whatsappSrc.includes('+923169503739'));
     });
 
     it('verifies Navbar telemetry hooks trigger on download click', () => {

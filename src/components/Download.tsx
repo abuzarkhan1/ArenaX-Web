@@ -1,41 +1,84 @@
 import { Download as DownloadIcon } from 'lucide-react';
 import { QRCodeSVG } from 'qrcode.react';
+import { motion } from 'motion/react';
+import { AndroidPhone } from '@/components/ui/android-phone';
 import { trackDownload } from '../utils/analytics';
 import { APK_FILE, APK_URL, APP_VERSION } from '../data/app';
 
+const ease = [0.16, 1, 0.3, 1] as const;
+
 const INSTALL = [
-  { title: 'Download the APK.', text: 'Open the download link on your Android phone.' },
-  { title: 'Install ArenaX.', text: 'Open the saved APK and follow Android’s prompts.' },
-  { title: 'Set up your player.', text: 'Register and add your Free Fire player details.' },
+  { title: 'Download the APK', text: 'Tap the button on your Android phone. The file is ArenaX.apk.' },
+  { title: 'Allow the install', text: 'If Android asks, let your browser install apps, then open the file.' },
+  { title: 'Sign up', text: 'Create your account and add your Free Fire player details.' },
 ];
 
 export default function Download() {
   return (
-    <section id="download" className="ag-section" aria-labelledby="download-title">
-      <div className="ag-download">
-        <img src="/art/bg-download.webp" alt="" width="1600" height="1200" loading="lazy" />
+    <section id="download" className="relative isolate overflow-hidden px-5 py-20 text-[#F4F4F4] md:py-28" aria-labelledby="download-title">
+      {/* A winning team on stage, dimmed */}
+      <div className="absolute inset-0 -z-10" aria-hidden="true">
+        <img src="/art/tournaments/34179720.webp" alt="" loading="lazy" className="h-full w-full object-cover object-[50%_35%] opacity-50 [filter:saturate(0.6)_blur(2px)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(60%_60%_at_75%_50%,rgba(62,207,142,0.18),transparent_70%),linear-gradient(90deg,rgba(15,15,16,0.92)_35%,rgba(15,15,16,0.55)),linear-gradient(180deg,#0B0D0C,transparent_25%,transparent_75%,#0B0D0C)]" />
+      </div>
+
+      <div className="mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-[1.1fr_1fr]">
         <div>
-          <span className="ag-eyebrow">Free on Android</span>
-          <h2 id="download-title" className="ag-h2">Get <em>ArenaX</em></h2>
-          <p className="ag-lead">Tournaments, wallet, leaderboard and your squad, all in one app.</p>
-          <div className="ag-hero-actions">
+          <h2 id="download-title" className="text-[2.4rem] font-semibold leading-[1.04] tracking-[-0.04em] sm:text-5xl lg:text-[3.4rem]"><span className="font-medium text-[#F4F4F4]/55">Download</span> ArenaX</h2>
+          <p className="mt-4 max-w-xl text-base leading-relaxed text-[#C4C4C8] md:text-lg">Free, Android only. It installs from an APK file, not from the Play Store.</p>
+
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
             <a className="ag-btn" href={APK_URL} onClick={() => trackDownload(APK_FILE, 'Android', APP_VERSION)}>
               <DownloadIcon size={18} strokeWidth={2.5} /> Download Android APK
             </a>
+            <p className="text-sm text-[#9A9AA2]">Version {APP_VERSION} · {APK_FILE}</p>
           </div>
-          <div className="ag-download-meta"><span className="ag-chip ag-chip--green">Android</span><span className="ag-chip">Version {APP_VERSION}</span></div>
-          <details className="ag-install">
-            <summary>Installation help</summary>
-            <ol>
-              {INSTALL.map((step, i) => (
-                <li key={step.title}><span>0{i + 1}</span><div><h3>{step.title}</h3><p>{step.text}</p></div></li>
-              ))}
-            </ol>
-          </details>
+
+          {/* Install steps as a connected line */}
+          <ol className="relative mt-12 space-y-7 border-l border-white/10 pl-8">
+            {INSTALL.map((step, i) => (
+              <motion.li
+                key={step.title}
+                className="relative"
+                initial={{ opacity: 0, x: -12 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, amount: 0.8 }}
+                transition={{ duration: 0.5, delay: i * 0.1, ease }}
+              >
+                <span className="absolute -left-[45px] top-0 grid h-7 w-7 place-items-center rounded-full border border-[#3ECF8E]/60 bg-[#0B0D0C] text-xs font-bold text-[#3ECF8E]">{i + 1}</span>
+                <h3 className="text-base font-bold text-[#F4F4F4]">{step.title}</h3>
+                <p className="mt-1 text-[15px] leading-relaxed text-[#9A9AA2]">{step.text}</p>
+              </motion.li>
+            ))}
+          </ol>
         </div>
-        <div className="ag-qr">
-          <div><QRCodeSVG value={APK_URL} size={168} bgColor="#ffffff" fgColor="#161616" level="M" role="img" aria-label="Scan to download ArenaX Android APK" /></div>
-          <span>SCAN TO DOWNLOAD</span>
+
+        {/* The app's home screen, with a QR code for people reading on a computer */}
+        <div className="relative mx-auto w-full max-w-[420px]">
+          <motion.div
+            className="mx-auto w-[220px] sm:w-[250px]"
+            initial={{ opacity: 0, y: 40, rotate: 0 }}
+            whileInView={{ opacity: 1, y: 0, rotate: 4 }}
+            viewport={{ once: true, amount: 0.4 }}
+            transition={{ duration: 0.8, ease }}
+          >
+            <AndroidPhone>
+              <img src="/app/home.webp" alt="ArenaX app home screen" width={600} height={1295} loading="lazy" className="absolute inset-0 h-full w-full object-contain" />
+            </AndroidPhone>
+          </motion.div>
+
+          <motion.div
+            className="absolute -left-2 bottom-10 hidden rounded-2xl border border-white/10 bg-[#161616]/95 p-4 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.9)] backdrop-blur md:block"
+            initial={{ opacity: 0, x: -20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.4 }}
+            transition={{ duration: 0.7, delay: 0.25, ease }}
+          >
+            <div className="rounded-xl bg-white p-2.5">
+              <QRCodeSVG value={APK_URL} size={120} bgColor="#ffffff" fgColor="#161616" level="M" role="img" aria-label="QR code to download the ArenaX Android APK" />
+            </div>
+            <p className="mt-3 max-w-[140px] text-xs leading-snug text-[#B4B4BA]">On a computer? Scan with your phone's camera.</p>
+          </motion.div>
         </div>
       </div>
     </section>

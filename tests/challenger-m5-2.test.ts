@@ -29,10 +29,10 @@ describe('Adversarial Challenger Suite M5-2: Feature Inventory & Invariant Verif
       );
     });
 
-    it('WhatsAppButton contains valid wa.me link with +923367135319 and target="_blank"', () => {
+    it('WhatsAppButton contains valid wa.me link with +923169503739 and target="_blank"', () => {
       assert.ok(
-        waContent.includes('+923367135319'),
-        'WhatsAppButton must include +923367135319'
+        waContent.includes('+923169503739'),
+        'WhatsAppButton must include +923169503739'
       );
       assert.ok(
         waContent.includes('https://wa.me/'),
@@ -120,12 +120,12 @@ describe('Adversarial Challenger Suite M5-2: Feature Inventory & Invariant Verif
     ];
 
     for (const relPath of phoneFiles) {
-      it(`${relPath} preserves official phone number '+923367135319'`, () => {
+      it(`${relPath} preserves official phone number '+923169503739'`, () => {
         const content = readFile(relPath);
-        const hasNumber = content.includes('923367135319') || content.includes('+92 336 7135319');
+        const hasNumber = content.includes('923169503739') || content.includes('+92 316 9503739');
         assert.ok(
           hasNumber,
-          `${relPath} must contain +923367135319`
+          `${relPath} must contain +923169503739`
         );
       });
     }
@@ -374,7 +374,7 @@ describe('Adversarial Challenger Suite M5-2: Feature Inventory & Invariant Verif
 
     it('Feature 20: Floating Action Trigger (WhatsAppButton.tsx)', () => {
       const waContent = readFile('src/components/WhatsAppButton.tsx');
-      assert.ok(waContent.includes('+923367135319'), 'Phone intact');
+      assert.ok(waContent.includes('+923169503739'), 'Phone intact');
       assert.ok(waContent.includes('data-testid="whatsapp-button"'), 'TestId intact');
     });
 

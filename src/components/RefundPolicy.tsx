@@ -1,45 +1,38 @@
-import { RefreshCw } from 'lucide-react';
 import LegalPage, { SupportMail, type LegalSection } from './page/LegalPage';
-import { SITE_URL } from '../data/app';
+import { seoFor } from '../data/seo';
 
 const SECTIONS: LegalSection[] = [
   {
     id: 'cancellation',
-    title: 'Automated Match Cancellation Refund',
-    body: <p>ArenaX enforces an absolute 100% automated refund guarantee. If a tournament lobby fails to reach the minimum player capacity threshold, is cancelled by the tournament host, or is aborted due to technical issues, 100% of the tournament entry fee is returned to each registered participant's Play Wallet immediately.</p>,
-    note: { tone: 'green', icon: RefreshCw, text: 'Lobby cancellations trigger instantaneous smart escrow refunds back to player Play Wallets without requiring manual support tickets.' },
+    title: 'Cancelled matches',
+    body: <p>If a match is cancelled because it did not fill, because the host cancelled it, or because a technical problem stopped it, every registered player gets the full entry fee back in their Play balance. You don't need to contact support for this.</p>,
   },
   {
     id: 'disruptions',
-    title: 'In-Game Room Technical Disruptions',
-    body: <p>If a Free Fire custom room experiences server disconnects before the safe zone countdown begins, players can raise an automated dispute ticket in-app. Once verified by our automated logs or review desk, entry fees are fully restored.</p>,
+    title: 'Server problems in the room',
+    body: <p>If the Free Fire custom room disconnects before the first safe-zone countdown starts, raise a dispute in the app. If we confirm the problem, we refund your entry fee.</p>,
   },
   {
     id: 'withdrawals',
-    title: 'Voluntary Player Withdrawals',
-    body: <p>Players may voluntarily leave or unregister from an upcoming tournament up until 15 minutes before the match start time. In such instances, the entire entry fee is instantly refunded to their Play Wallet. Once room credentials (Room ID and Password) unlock, unregistration is locked to prevent credential leakage.</p>,
+    title: 'Leaving a match',
+    body: <p>You can leave a match up to 15 minutes before it starts and get the full entry fee back. Once the room ID and password are shown, you can no longer leave, so the room details stay private.</p>,
   },
   {
     id: 'contact',
-    title: 'Dispute Contact',
-    body: <p>For immediate refund inquiries regarding match cancellations, contact our operations team at <SupportMail />.</p>,
+    title: 'Questions',
+    body: <p>Email <SupportMail /> with your match ID and Free Fire UID.</p>,
   },
 ];
 
 export const RefundPolicy = () => (
   <LegalPage
-    seo={{
-      title: '100% Refund Policy - ArenaX Esports Platform',
-      description: 'ArenaX 100% Automated Cancellation Refund Policy. Learn how entry fee refunds and cancelled matches are handled.',
-      canonical: `${SITE_URL}/refund-policy`,
-    }}
-    crumb="Refund Policy"
-    title="100% Refund"
-    highlight="Policy"
-    subtitle="Automated consumer protection for competitive tournament participants."
+    seo={seoFor('/refund-policy')}
+    crumb="Refund policy"
+    title="Refund policy"
+    subtitle="When you get your entry fee back."
     image="/art/bg-refund.webp"
     sections={SECTIONS}
-    help={{ title: 'Lobby Refund Inquiries?', text: 'Provide your tournament match ID and Free Fire registered UID for immediate escrow verification.' }}
+    help={{ title: 'Asking about a refund?', text: 'Send us your match ID and Free Fire UID.' }}
   />
 );
 

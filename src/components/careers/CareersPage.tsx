@@ -1,13 +1,13 @@
-import { ArrowUpRight, Briefcase, Mail, MapPin, Plus, Rocket, Shield, Users } from 'lucide-react';
+import { ArrowUpRight, Briefcase, Mail, MapPin, Plus } from 'lucide-react';
 import { SEO } from '../SEO';
+import { seoFor } from '../../data/seo';
 import PageHero from '../page/PageHero';
 import { CAREERS_EMAIL, JOBS, applyHref } from '../../data/jobs';
-import { SITE_URL } from '../../data/app';
 
 const WHY = [
-  { icon: Rocket, title: 'Build from day one', text: 'A small team means your work ships fast and players feel it straight away.' },
-  { icon: Users, title: 'Work with the community', text: 'You will work closely with players, organizers and creators every week.' },
-  { icon: Shield, title: 'Play it fair', text: 'We care about fair matches and getting results and payments right.' },
+  { title: 'Build from day one', text: 'A small team means your work ships fast and players feel it straight away.' },
+  { title: 'Work with the community', text: 'You will work closely with players, organizers and creators every week.' },
+  { title: 'Play it fair', text: 'We care about fair matches and getting results and payments right.' },
 ];
 
 const STEPS = [
@@ -19,13 +19,9 @@ const STEPS = [
 export default function CareersPage() {
   return (
     <>
-      <SEO
-        title="Careers | ArenaX"
-        description="Join the ArenaX team. Open roles in engineering, tournament operations and community for Pakistan's Free Fire tournament platform."
-        canonical={`${SITE_URL}/careers`}
-      />
-      <PageHero crumb="Careers" title="Build the arena" highlight={<><br />with us.</>} image="/art/bg-organizer.webp"
-        subtitle="ArenaX runs Free Fire tournaments for players across Pakistan. We are a small team looking for people who love competitive gaming and want to build something big.">
+      <SEO {...seoFor('/careers')} />
+      <PageHero crumb="Careers" title="Careers" image="/art/bg-organizer.webp"
+        subtitle="ArenaX runs Free Fire tournaments for players across Pakistan. We are a small team. These are the roles we are hiring for now.">
         <div className="ag-page-meta">
           <span className="ag-chip ag-chip--green">{JOBS.length} open roles</span>
           <span className="ag-chip">Remote friendly</span>
@@ -34,9 +30,8 @@ export default function CareersPage() {
 
       <div className="ag-page-body">
         <div className="ag-why-grid">
-          {WHY.map(({ icon: Icon, title, text }) => (
+          {WHY.map(({ title, text }) => (
             <article key={title} className="ag-card ag-why">
-              <span className="ag-tile"><Icon size={22} /></span>
               <h2>{title}</h2>
               <p>{text}</p>
             </article>
@@ -45,7 +40,7 @@ export default function CareersPage() {
 
         <section className="ag-jobs" aria-labelledby="roles-title">
           <div className="ag-jobs-head">
-            <h2 id="roles-title">Open <em>roles</em></h2>
+            <h2 id="roles-title">Open roles</h2>
             <p>Tap a role to see the details.</p>
           </div>
 
@@ -85,8 +80,7 @@ export default function CareersPage() {
 
         <section className="ag-card ag-ambassador" aria-labelledby="ambassador-title">
           <div>
-            <span className="ag-eyebrow ag-eyebrow--gold">Always open</span>
-            <h2 id="ambassador-title">Moderator & <span className="gold">Ambassador</span> program</h2>
+            <h2 id="ambassador-title">Moderators and ambassadors</h2>
             <p>Run scrims, manage a Free Fire community or create content? Help us grow ArenaX in your city or community.</p>
           </div>
           <a className="ag-btn ag-btn--ghost" href={applyHref('Moderator / Ambassador program', 'your Free Fire UID and your community or channel links')}>
@@ -95,7 +89,7 @@ export default function CareersPage() {
         </section>
 
         <div className="ag-hire-steps">
-          <h2>How hiring <em>works</em></h2>
+          <h2>How hiring works</h2>
           <ol>
             {STEPS.map((s, i) => (
               <li key={s.title} className="ag-card">

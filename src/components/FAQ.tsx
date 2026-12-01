@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Plus, Search, MessageCircle } from 'lucide-react';
+import { ArrowUpRight, Plus, Search } from 'lucide-react';
 import { SEO } from './SEO';
+import { seoFor, faqSchema } from '../data/seo';
 import PageHero from './page/PageHero';
-import { SITE_URL } from '../data/app';
 
 const QUESTIONS = [
   { category: 'Getting started', q: 'What is ArenaX?', a: 'ArenaX is a Free Fire tournament platform for mobile players in Pakistan. Explore Bermuda Battle Royale and Clash Squad formats, review match details, and participate through the Android app.' },
@@ -15,7 +15,7 @@ const QUESTIONS = [
   { category: 'Wallet', q: 'How are the two wallets different?', a: 'The Play Wallet is for tournament entries. The Winning Wallet records eligible winnings. Review the app’s current deposit and withdrawal conditions before making a transaction.' },
   { category: 'Wallet', q: 'What are the withdrawal limits and processing times?', a: 'Check the current withdrawal screen for minimum amounts, supported payment methods, fees, and processing details. Contact support about a pending request; do not share your password or payment PIN.' },
   { category: 'Wallet', q: 'What happens if a tournament is cancelled?', a: 'Read the refund policy for cancellation conditions and how eligible entry refunds are handled. Contact support with the match details if you need help checking a refund.' },
-  { category: 'Organizers', q: 'How can I become an organizer?', a: 'Contact the ArenaX team to ask about eligibility, available hosting tools, fees, and organizer terms. Include the formats and community you would like to host.' },
+  { category: 'Organizers', q: 'How can I become an organizer?', a: 'Apply from the app or pick "Become an organizer" on the contact form. The organizers page at getarenax.com/organizers explains how hosting and earnings work.' },
 ];
 const CATEGORIES = ['All', 'Getting started', 'Matches', 'Wallet', 'Organizers'];
 
@@ -26,8 +26,8 @@ export default function FAQ() {
 
   return (
     <>
-      <SEO title="ArenaX Help | Frequently asked questions" description="Find help with ArenaX installation, tournaments, wallets, results and organizing." canonical={`${SITE_URL}/faq`} />
-      <PageHero crumb="Player support" title="A clear answer." highlight="A better start." image="/art/bg-faq.webp"
+      <SEO {...seoFor('/faq')} schema={faqSchema(QUESTIONS)} />
+      <PageHero crumb="Player support" title="FAQ" image="/art/bg-faq.webp"
         subtitle="Installation, matches, wallets and organizing. Search or pick a topic." />
 
       <div className="ag-page-body ag-faq">
@@ -43,7 +43,6 @@ export default function FAQ() {
             ))}
           </div>
           <div className="ag-card ag-side-box ag-side-help">
-            <span className="ag-tile"><MessageCircle size={22} /></span>
             <h3>Still need help?</h3>
             <p>Send your match ID and Free Fire UID to the support team.</p>
             <Link className="ag-link" to="/contact">Contact support <ArrowUpRight size={16} /></Link>

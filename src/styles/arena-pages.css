@@ -2,28 +2,11 @@
    ArenaX Arena design system: support & legal pages
    Uses the tokens defined in arena.css.
    ========================================================================== */
-.ag-page-hero {
-  position: relative; overflow: hidden; isolation: isolate;
-  padding: 150px var(--ag-gutter) 64px; min-height: 420px;
-  display: flex; flex-direction: column; justify-content: flex-end;
-  background: var(--ag-bg-deep); color: var(--ag-text); font-family: var(--ag-ui);
-}
-.ag-page-hero-bg { position: absolute; inset: 0; z-index: -1; }
-.ag-page-hero-bg img { width: 100%; height: 100%; object-fit: cover; object-position: 70% 35%; filter: saturate(0.7) brightness(0.5); }
-.ag-page-hero-bg::after {
-  content: ''; position: absolute; inset: 0;
-  background: linear-gradient(90deg, rgba(15, 15, 16, 0.96) 0%, rgba(15, 15, 16, 0.75) 50%, rgba(15, 15, 16, 0.35) 100%),
-    linear-gradient(180deg, transparent 40%, var(--ag-bg) 100%),
-    radial-gradient(40% 60% at 85% 40%, rgba(62, 207, 142, 0.18), transparent 70%);
-}
-.ag-crumb { display: inline-flex; align-items: center; gap: 10px; align-self: flex-start; padding: 8px 16px; border-radius: 999px; border: 1px solid rgba(62, 207, 142, 0.35); background: rgba(62, 207, 142, 0.06); font: 700 12px/1 var(--ag-ui); letter-spacing: 0.16em; text-transform: uppercase; }
+.ag-crumb { display: inline-flex; align-items: center; gap: 10px; align-self: flex-start; padding: 8px 16px; border-radius: 999px; border: 1px solid rgba(62, 207, 142, 0.35); background: rgba(62, 207, 142, 0.06); font: 500 13px/1 var(--ag-ui); letter-spacing: 0; text-transform: none; }
 .ag-crumb a { color: var(--ag-muted); transition: color 0.2s; }
 .ag-crumb a:hover { color: var(--ag-green); }
 .ag-crumb span[aria-hidden] { color: var(--ag-dim); }
 .ag-crumb span[aria-current] { color: var(--ag-text); }
-.ag-page-hero h1 { margin-top: 22px; max-width: 980px; font: 800 clamp(52px, 7.4vw, 112px)/0.88 var(--ag-display); text-transform: uppercase; }
-.ag-page-hero h1 em { font-style: normal; color: var(--ag-green); }
-.ag-page-sub { margin-top: 20px; max-width: 620px; color: #C4C4C8; font-size: 18px; line-height: 1.6; }
 .ag-page-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
 
 .ag-page-body { padding: 56px var(--ag-gutter) clamp(80px, 10vw, 128px); background: var(--ag-bg); color: var(--ag-text); font-family: var(--ag-ui); }
@@ -62,18 +45,6 @@
 .ag-side-help > a.ag-link:hover { background: none; }
 
 /* ---------- About ---------- */
-.ag-about-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-.ag-about-card { padding: 28px; }
-.ag-about-card h2 { margin-top: 48px; font: 800 32px/0.95 var(--ag-display); text-transform: uppercase; }
-.ag-about-card p { margin-top: 12px; color: var(--ag-muted); font-size: 15px; line-height: 1.65; }
-.ag-about-modes { position: relative; display: grid; grid-template-columns: 1fr 1fr 0.55fr; gap: 16px; margin-top: 16px; }
-.ag-about-mode { position: relative; overflow: hidden; isolation: isolate; min-height: 300px; padding: 26px; border-radius: var(--ag-radius); border: 1px solid var(--ag-line-2); display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 10px; }
-.ag-about-mode img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ag-ease); }
-.ag-about-mode::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, transparent 20%, rgba(15, 15, 16, 0.92)); }
-.ag-about-mode:hover img { transform: scale(1.05); }
-.ag-about-mode strong { font: 800 48px/0.9 var(--ag-display); text-transform: uppercase; }
-.ag-about-char { position: relative; display: flex; align-items: flex-end; justify-content: center; border-radius: var(--ag-radius); background: radial-gradient(70% 60% at 50% 70%, rgba(62, 207, 142, 0.22), transparent 70%), var(--ag-card); border: 1px solid var(--ag-line); overflow: hidden; }
-.ag-about-char img { width: 115%; max-width: none; height: auto; filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.7)); }
 
 /* ---------- FAQ ---------- */
 .ag-faq { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 28px; align-items: start; }
@@ -138,17 +109,10 @@ select.ag-input option { background: var(--ag-card); color: var(--ag-text); }
   .ag-legal-side, .ag-faq-side { position: static; }
   .ag-legal-side { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
   .ag-legal-side > nav:first-child { display: none; }
-  .ag-about-grid { grid-template-columns: 1fr; }
-  .ag-about-card h2 { margin-top: 28px; }
-  .ag-about-modes { grid-template-columns: 1fr 1fr; }
-  .ag-about-char { display: none; }
 }
 @media (max-width: 640px) {
-  .ag-page-hero { padding-top: 120px; min-height: 360px; padding-bottom: 40px; }
-  .ag-page-sub { font-size: 16px; }
   .ag-page-body { padding-top: 32px; }
-  .ag-about-modes, .ag-form-row { grid-template-columns: 1fr; }
-  .ag-about-mode { min-height: 240px; }
+  .ag-form-row { grid-template-columns: 1fr; }
   .ag-faq-item summary { padding: 18px; font-size: 16px; }
   .ag-faq-item p { padding: 0 18px 20px; }
   .ag-legal-sec h2 { gap: 12px; }
@@ -213,3 +177,58 @@ select.ag-input option { background: var(--ag-card); color: var(--ag-text); }
   .ag-job-apply .ag-btn { flex: 1 1 100%; }
   .ag-ambassador .ag-btn { flex: 1 1 100%; }
 }
+
+/* Meta line under a page banner: plain facts with a green dot, like the home hero */
+.ag-page-meta { gap: 6px 20px; }
+.ag-page-meta .ag-chip { padding: 0; border: 0; background: none; border-radius: 0; color: #8A8A92; font: 500 14px/1.4 var(--ag-ui); letter-spacing: 0; text-transform: none; display: inline-flex; align-items: center; gap: 8px; }
+.ag-page-meta .ag-chip::before { content: ''; width: 6px; height: 6px; border-radius: 999px; background: var(--ag-green); flex-shrink: 0; }
+
+/* ---------- Page content in the home hero's type ----------
+   Headings move from the condensed CAPS face to Inter semibold in sentence case with tight tracking.
+   Small labels drop the spaced capitals. Number badges and icon boxes become plain marks. */
+.ag-legal-sec h2,
+.ag-form-card h2,
+.ag-why h2,
+.ag-jobs-head h2, .ag-hire-steps > h2,
+.ag-job-title strong,
+.ag-ambassador h2,
+.ag-hire-steps li h3,
+.ag-side-help h3 {
+  font-family: var(--ag-ui);
+  font-weight: 650;
+  text-transform: none;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+}
+.ag-legal-sec h2 { font-size: clamp(22px, 2.4vw, 28px); }
+.ag-form-card h2 { font-size: clamp(28px, 3.2vw, 36px); }
+.ag-why h2 { font-size: 22px; }
+.ag-jobs-head h2, .ag-hire-steps > h2 { font-size: clamp(34px, 4.4vw, 54px); }
+.ag-job-title strong { font-size: clamp(22px, 2.4vw, 28px); }
+.ag-ambassador h2 { font-size: clamp(28px, 3.4vw, 42px); }
+.ag-hire-steps li h3 { font-size: 22px; }
+.ag-side-help h3 { font-size: 20px; }
+
+.ag-side-box h3,
+.ag-field-label,
+.ag-faq-item summary small,
+.ag-channel small,
+.ag-job-title small,
+.ag-job-cols h3 {
+  font: 500 13px/1.3 var(--ag-ui);
+  letter-spacing: 0;
+  text-transform: none;
+}
+.ag-faq-item summary small, .ag-job-title small { display: inline-flex; align-items: center; gap: 8px; }
+.ag-faq-item summary small::before, .ag-job-title small::before { content: ''; width: 6px; height: 6px; border-radius: 999px; background: var(--ag-green); }
+.ag-side-box > a > span:first-child { font: 600 14px/1 var(--ag-ui); }
+
+/* Section numbers: a plain green number instead of a filled box */
+.ag-legal-sec h2 .ag-tile { width: auto; height: auto; padding: 0; border: 0; background: none; box-shadow: none; color: var(--ag-green); font: 600 0.8em/1 var(--ag-ui); }
+
+/* No big outlined step numbers */
+.ag-hire-steps li > span { position: static; display: block; color: var(--ag-green); -webkit-text-stroke: 0; font: 600 14px/1 var(--ag-ui); }
+.ag-hire-steps li h3 { margin-top: 10px; }
+
+/* Links read like the hero's text links */
+.ag-link { font-weight: 600; font-size: 15px; letter-spacing: -0.01em; text-transform: none; }

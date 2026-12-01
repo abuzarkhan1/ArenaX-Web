@@ -1,115 +1,197 @@
-import { useLayoutEffect, useRef } from 'react';
-import { ArrowDown, Crosshair, Download, Smartphone, Swords, Users } from 'lucide-react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useEffect, useState } from 'react';
+import { ArrowDown, Download } from 'lucide-react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { AndroidPhone } from '@/components/ui/android-phone';
 import { trackDownload } from '../utils/analytics';
 import { APK_FILE, APK_URL, APP_VERSION } from '../data/app';
 
-gsap.registerPlugin(ScrollTrigger);
+const ease = [0.16, 1, 0.3, 1] as const;
 
-
-
-const STRIP = [
-  { icon: Crosshair, label: 'Battle Royale', value: 'Bermuda', href: '#tournaments' },
-  { icon: Swords, label: 'Head to head', value: 'Clash Squad 4v4', href: '#tournaments' },
-  { icon: Users, label: 'Formats', value: 'Solo · Duo · Squad', href: '#tournaments' },
-  { icon: Smartphone, label: 'Android app', value: `Version ${APP_VERSION}`, href: '#download' },
+// Three real app screens, fanned like cards: matches on the left, the room in front, the wallet on the right
+const PHONES = [
+  { src: '/app/tournaments.webp', alt: 'ArenaX app: list of Bermuda tournaments with entry fees and prize pools', slot: -1 },
+  { src: '/app/details.webp', alt: 'ArenaX app: tournament details with entry, prize pool, players and room access', slot: 0 },
+  { src: '/app/wallet.webp', alt: 'ArenaX app: wallet with Play Balance and Winning Balance', slot: 1 },
 ];
 
-export default function Hero() {
-  const root = useRef<HTMLElement>(null);
-  const stage = useRef<HTMLDivElement>(null);
-
-  useLayoutEffect(() => {
-    const media = gsap.matchMedia();
-    media.add('(prefers-reduced-motion: no-preference)', () => {
-      const ctx = gsap.context(() => {
-        gsap.from('[data-rise]', { y: 36, opacity: 0, duration: 0.9, stagger: 0.09, ease: 'power3.out' });
-        gsap.from('.ag-char--center', { y: 80, opacity: 0, duration: 1.1, ease: 'power3.out', delay: 0.15 });
-        gsap.from('.ag-char--left, .ag-char--right', { y: 60, opacity: 0, duration: 1.1, ease: 'power3.out', delay: 0.35 });
-        gsap.from('.ag-match, .ag-coin', { scale: 0.85, opacity: 0, duration: 0.8, ease: 'back.out(1.6)', delay: 0.8, stagger: 0.15 });
-        gsap.to('.ag-hero-bg img', { yPercent: 12, ease: 'none', scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true } });
-      }, root);
-      return () => ctx.revert();
-    });
-
-    // Subtle parallax on the characters for mouse users
-    const el = stage.current;
-    if (el && window.matchMedia('(pointer: fine) and (prefers-reduced-motion: no-preference)').matches) {
-      const chars = el.querySelectorAll<HTMLElement>('[data-depth]');
-      const onMove = (e: PointerEvent) => {
-        const x = e.clientX / window.innerWidth - 0.5;
-        const y = e.clientY / window.innerHeight - 0.5;
-        chars.forEach((c) => {
-          const d = Number(c.dataset.depth);
-          gsap.to(c, { x: x * d, y: y * d * 0.4, duration: 0.8, ease: 'power2.out', overwrite: 'auto' });
-        });
-      };
-      window.addEventListener('pointermove', onMove, { passive: true });
-      return () => { window.removeEventListener('pointermove', onMove); media.revert(); };
-    }
-    return () => media.revert();
+function useWide() {
+  const q = '(min-width: 640px)';
+  const [wide, setWide] = useState(() => typeof window !== 'undefined' && window.matchMedia(q).matches);
+  useEffect(() => {
+    const mq = window.matchMedia(q);
+    const on = () => setWide(mq.matches);
+    mq.addEventListener('change', on);
+    return () => mq.removeEventListener('change', on);
   }, []);
+  return wide;
+}
+
+function PhoneFan() {
+  const reduce = useReducedMotion();
+  const wide = useWide();
+  const [open, setOpen] = useState(false);
+  const w = wide ? 230 : 150;
+  const spread = (wide ? 150 : 92) * (open ? 1.18 : 1);
+  const tilt = open ? 15 : 11;
 
   return (
-    <section ref={root} className="ag-hero" aria-labelledby="hero-title">
-      <div className="ag-hero-bg" aria-hidden="true">
-        <img src="/art/bg-hero.webp" alt="" width="1600" height="1200" {...{ fetchpriority: "high" }} />
+    <div
+      className="relative mx-auto h-[360px] w-full max-w-[560px] sm:h-[540px] xl:translate-x-10"
+      onMouseEnter={() => setOpen(true)}
+      onMouseLeave={() => setOpen(false)}
+    >
+      <div className="pointer-events-none absolute left-1/2 top-1/2 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(62,207,142,0.3),transparent_65%)] sm:h-[560px] sm:w-[560px]" aria-hidden="true" />
+      {PHONES.map((p, i) => (
+        <motion.div
+          key={p.src}
+          className="absolute left-1/2 top-2 origin-bottom"
+          style={{ width: w, marginLeft: -w / 2, zIndex: p.slot === 0 ? 3 : 1 }}
+          initial={reduce ? false : { opacity: 0, y: 80, x: 0, rotate: 0 }}
+          animate={{ opacity: 1, x: p.slot * spread, y: p.slot === 0 ? 0 : wide ? 34 : 22, rotate: p.slot * tilt, scale: p.slot === 0 ? 1 : 0.92 }}
+          transition={{ type: 'spring', stiffness: 120, damping: 20, delay: reduce ? 0 : open ? 0 : 0.25 + i * 0.08 }}
+        >
+          <AndroidPhone>
+            <img src={p.src} alt={p.alt} width={600} height={1295} className="absolute inset-0 h-full w-full object-contain" />
+          </AndroidPhone>
+        </motion.div>
+      ))}
+    </div>
+  );
+}
+
+/* What your skill turns into. Each phrase slides up from below and the old one leaves through the top. */
+const PHRASES = ['prize money', 'an esports career', 'a winning streak'];
+
+function RotatingPhrase({ delay }: { delay: number }) {
+  const reduce = useReducedMotion();
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    if (reduce) return;
+    let interval: number | undefined;
+    // First change waits until the headline has finished coming in
+    const kick = window.setTimeout(() => {
+      interval = window.setInterval(() => setI((n) => (n + 1) % PHRASES.length), 3000);
+    }, (delay + 2) * 1000);
+    return () => {
+      window.clearTimeout(kick);
+      if (interval) window.clearInterval(interval);
+    };
+  }, [reduce, delay]);
+
+  return (
+    <motion.span
+      className="relative block h-[1.3em] overflow-hidden text-[0.8em] sm:text-[1em] xl:text-[0.9em]"
+      initial={reduce ? false : { opacity: 0, y: 28, filter: 'blur(10px)' }}
+      animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+      transition={{ duration: 0.8, delay, ease }}
+    >
+      <AnimatePresence initial={false}>
+        <motion.span
+          key={PHRASES[i]}
+          className="absolute inset-x-0 top-0 text-center xl:text-left"
+          initial={reduce ? false : { y: '100%', opacity: 0 }}
+          animate={{ y: '0%', opacity: 1 }}
+          exit={reduce ? undefined : { y: '-100%', opacity: 0 }}
+          transition={{ duration: 0.6, ease }}
+        >
+          <span className="relative inline-block whitespace-nowrap pb-3">
+            <motion.span
+              className="bg-[linear-gradient(100deg,#1FA36A_0%,#3ECF8E_25%,#C8FFE3_45%,#3ECF8E_60%,#1FA36A_100%)] bg-[length:250%_100%] bg-clip-text font-extrabold text-transparent [filter:drop-shadow(0_0_24px_rgba(62,207,142,0.35))]"
+              animate={reduce ? undefined : { backgroundPosition: ['100% 50%', '-150% 50%'] }}
+              transition={{ duration: 2.6, repeat: Infinity, repeatDelay: 0.4, ease: 'easeInOut', delay: 0.6 }}
+            >
+              {PHRASES[i]}
+            </motion.span>
+            {/* hand-drawn underline, drawn again for each phrase */}
+            <svg className="absolute bottom-0.5 left-0 h-[0.32em] w-full overflow-visible" viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true">
+              <motion.path
+                d="M4 11 C 70 3, 150 2, 220 7 S 290 12, 296 6"
+                fill="none"
+                stroke="#3ECF8E"
+                strokeWidth="5"
+                strokeLinecap="round"
+                vectorEffect="non-scaling-stroke"
+                initial={reduce ? false : { pathLength: 0, opacity: 0 }}
+                animate={{ pathLength: 1, opacity: 1 }}
+                transition={{ duration: 0.8, delay: 0.35, ease: 'easeInOut' }}
+              />
+            </svg>
+          </span>
+        </motion.span>
+      </AnimatePresence>
+    </motion.span>
+  );
+}
+
+/* The headline: quiet lead-in words, bold middle, then a rotating phrase in heavy, shimmering green with a hand-drawn underline.
+   Each word rises out of a blur, one after another. */
+function HeroTitle() {
+  const reduce = useReducedMotion();
+  const word = (text: string, i: number, className: string) => (
+    <motion.span
+      key={`${text}-${i}`}
+      className={`inline-block ${className}`}
+      initial={reduce ? false : { opacity: 0, y: 28, filter: 'blur(10px)' }}
+      animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+      transition={{ duration: 0.7, delay: 0.08 * i, ease }}
+    >
+      {text}
+    </motion.span>
+  );
+  const quiet = ['Turn', 'your'];
+  const bold = ['Gaming', 'skill', 'into'];
+  const last = quiet.length + bold.length;
+
+  return (
+    <h1 id="hero-title" className="text-[2.7rem] leading-[1.02] tracking-[-0.04em] sm:text-6xl lg:text-[3.9rem]">
+      {quiet.map((w, i) => <span key={w}>{word(w, i, 'font-medium text-[#F4F4F4]/55')}{' '}</span>)}
+      {bold.map((w, i) => <span key={w}>{word(w, quiet.length + i, 'font-bold text-[#F4F4F4]')}{' '}</span>)}
+      <RotatingPhrase delay={0.08 * last + 0.05} />
+    </h1>
+  );
+}
+
+export default function Hero() {
+  const reduce = useReducedMotion();
+  const rise = (delay: number) => (reduce ? {} : { initial: { opacity: 0, y: 18 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.8, delay, ease } });
+
+  return (
+    <section aria-labelledby="hero-title" className="relative isolate overflow-hidden text-[#F4F4F4]">
+      <div className="absolute inset-0 -z-10" aria-hidden="true">
+        {/* A faint, blurred layer of game art: a hint of Free Fire, kept away from the headline by a mask */}
+        <img
+          src="/art/bg-hero.webp"
+          alt=""
+          className="absolute inset-0 h-full w-full scale-110 object-cover object-[65%_30%] opacity-[0.22] [filter:blur(6px)_saturate(0.7)] [mask-image:radial-gradient(70%_80%_at_75%_45%,black_20%,transparent_75%)]"
+          {...{ fetchpriority: 'low' }}
+        />
+        <div className="absolute inset-0 bg-[radial-gradient(50%_60%_at_78%_50%,rgba(62,207,142,0.14),transparent_70%)]" />
       </div>
 
-      <div className="ag-hero-grid">
-        <div className="ag-hero-copy">
-          <span className="ag-eyebrow" data-rise>Pakistan's Free Fire battleground</span>
-          <h1 id="hero-title" data-rise>
-            <span>Ready for</span>
-            <span>the <span className="ag-hl">arena?</span></span>
-          </h1>
-          <p className="ag-hero-intro" data-rise>Find your format. Bring your squad. Make every match count on ArenaX.</p>
-          <div className="ag-hero-actions" data-rise>
-            <a className="ag-btn" href={APK_URL} onClick={() => trackDownload(APK_FILE, 'Android', APP_VERSION)}>
+      <div className="mx-auto grid min-h-[100svh] w-full max-w-6xl items-center gap-6 px-5 pb-14 pt-28 xl:grid-cols-[1.1fr_1fr] xl:gap-4 xl:pb-10">
+        <div className="text-center xl:text-left">
+          <HeroTitle />
+          <motion.p {...rise(0.12)} className="mx-auto mt-6 max-w-lg text-base leading-relaxed text-[#C4C4C8] md:text-lg xl:mx-0">
+            Pay the entry in AX, get the room ID and password in the app, and play. Prize money goes to a balance you can withdraw.
+          </motion.p>
+          <motion.div {...rise(0.24)} className="mt-8 flex flex-col justify-center gap-3 sm:flex-row xl:justify-start">
+            <a className="ag-btn whitespace-nowrap" href={APK_URL} onClick={() => trackDownload(APK_FILE, 'Android', APP_VERSION)}>
               <Download size={18} strokeWidth={2.5} /> Download for Android
             </a>
-            <a className="ag-btn ag-btn--ghost" href="#tournaments">Explore tournaments <ArrowDown size={17} /></a>
-          </div>
+            <a className="ag-btn ag-btn--ghost whitespace-nowrap" href="#tournaments">See the formats <ArrowDown size={17} /></a>
+          </motion.div>
+          <motion.ul {...rise(0.32)} className="mt-6 flex flex-wrap justify-center gap-x-5 gap-y-1.5 text-sm text-[#8A8A92] xl:justify-start">
+            {['1 AX = 1 PKR', '48 players in a Bermuda room', `Android APK, v${APP_VERSION}`].map((fact) => (
+              <li key={fact} className="flex items-center gap-2">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#3ECF8E]" aria-hidden="true" />
+                {fact}
+              </li>
+            ))}
+          </motion.ul>
         </div>
 
-        <div ref={stage} className="ag-hero-stage" aria-label="Free Fire characters Kelly, Alok and Hayato">
-          <div className="ag-hero-ring" aria-hidden="true" />
-          <div className="ag-hero-floor" aria-hidden="true" />
-          <img className="ag-char ag-char--left" data-depth="-14" src="/art/char-kelly.webp" alt="" width="417" height="695" />
-          <img className="ag-char ag-char--right" data-depth="-10" src="/art/char-hayato-yagami.webp" alt="" width="325" height="709" />
-          <img className="ag-char ag-char--center" data-depth="22" src="/art/char-alok.webp" alt="Alok from Free Fire" width="324" height="741" />
-
-          <div className="ag-float ag-coin" aria-hidden="true">
-            <i>AX</i>
-            <div>190 AX<small>Play wallet</small></div>
-          </div>
-
-          <div className="ag-float ag-match" aria-label="Example featured match card from the ArenaX app">
-            <div className="ag-match-top">
-              <span className="ag-chip ag-chip--gold">★ Featured</span>
-              <span className="ag-chip">Upcoming</span>
-            </div>
-            <h3>New Night BOOYAH</h3>
-            <div className="ag-match-tags"><span className="ag-chip">Duo</span><span className="ag-chip">Bermuda</span></div>
-            <div className="ag-match-stats">
-              <div><small>Prize pool</small><strong className="g">Rs 3,200</strong></div>
-              <div><small>Entry</small><strong>200 AX</strong></div>
-              <div><small>Slots</small><strong>19/20</strong></div>
-            </div>
-            <div className="ag-match-join"><span>JOIN</span><span>VIEW DETAILS</span></div>
-          </div>
-        </div>
+        <PhoneFan />
       </div>
-
-      <nav className="ag-hero-strip" aria-label="Quick links">
-        {STRIP.map(({ icon: Icon, label, value, href }) => (
-          <a key={value} href={href}>
-            <span className="ag-tile"><Icon size={20} /></span>
-            <span><small>{label}</small><strong>{value}</strong></span>
-          </a>
-        ))}
-      </nav>
     </section>
   );
 }

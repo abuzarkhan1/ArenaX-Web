@@ -1,59 +1,52 @@
-import { ShieldAlert } from 'lucide-react';
 import LegalPage, { LegalList, type LegalSection } from './page/LegalPage';
-import { SITE_URL } from '../data/app';
+import { seoFor } from '../data/seo';
 
 const SECTIONS: LegalSection[] = [
   {
     id: 'acceptance',
-    title: 'Acceptance of Terms',
-    body: <p>By downloading the ArenaX application or accessing our website and related services, you accept and agree to be bound by the terms and conditions set forth herein. If you do not agree to these terms, do not access or use our platform. ArenaX reserves the right to modify these terms to reflect feature additions or regulatory changes.</p>,
+    title: 'Agreeing to these terms',
+    body: <p>By using the ArenaX app or website, you agree to these terms. If you don't agree, don't use ArenaX. We may change these terms when we add features or when the law changes.</p>,
   },
   {
     id: 'eligibility',
-    title: 'Player Eligibility',
+    title: 'Who can play',
     body: (
       <LegalList
         items={[
-          'Users must be at least 18 years of age or possess authorized parental or legal guardian consent.',
-          'You must be a resident of Pakistan or a jurisdiction where skill-based esports platforms are legally permitted.',
-          'You must provide accurate registration details, including your authentic Free Fire in-game name and UID.',
-          'Strictly one account per individual is permitted. Duplicate accounts created to exploit bonuses will be terminated.',
+          'You must be 18 or older, or have permission from a parent or guardian.',
+          'You must live in Pakistan, or in another country where skill-based tournaments are legal.',
+          'Your registration details must be true, including your Free Fire name and UID.',
+          'One account per person. We close extra accounts made to collect bonuses.',
         ]}
       />
     ),
   },
   {
     id: 'security',
-    title: 'Account & Fund Security',
-    body: <p>You are solely responsible for maintaining the confidentiality of your account credentials, login credentials, and private 6-digit Fund Security Password. ArenaX representatives will never ask for your private password. All match registrations and transactions executed under your credentials remain your sole responsibility.</p>,
+    title: 'Your account and money',
+    body: <p>Keep your login password and your 6-digit fund password to yourself. ArenaX staff will never ask for them. You are responsible for every registration and transaction made from your account.</p>,
   },
   {
     id: 'classification',
-    title: 'Skill-Based Gaming Classification',
-    body: <p>Tournaments hosted on ArenaX are strictly skill-based competitive sports. Outcomes depend on tactical decision-making, target acquisition accuracy, game sense, and team coordination. ArenaX does not offer games of pure chance or gambling.</p>,
+    title: 'Skill, not chance',
+    body: <p>Results in ArenaX tournaments depend on how you and your team play. ArenaX does not run games of chance or gambling.</p>,
   },
   {
     id: 'bans',
-    title: 'Disqualification & Bans',
-    body: <p>Any player detected using emulators, modified client packages, aimbots, wallhacks, or exploiting network lag will receive an immediate permanent hardware ban and forfeiture of all accumulated funds.</p>,
-    note: { tone: 'red', icon: ShieldAlert, text: 'Zero tolerance is enforced for modified APKs and PC emulators. Machine signatures are cryptographically logged to prevent re-registration.' },
+    title: 'Disqualification and bans',
+    body: <p>Using emulators, modified game files, aimbots, wallhacks, or abusing lag gets you banned for good, and you lose your balance.</p>,
   },
 ];
 
 export const Terms = () => (
   <LegalPage
-    seo={{
-      title: 'Terms & Conditions - ArenaX Esports Platform',
-      description: 'Review the official Terms & Conditions governing player participation, wallet usage, and tournaments on the ArenaX platform.',
-      canonical: `${SITE_URL}/terms`,
-    }}
-    crumb="Terms & Conditions"
-    title="Terms &"
-    highlight="Conditions"
-    subtitle="Official binding platform agreements and competitive rules."
+    seo={seoFor('/terms')}
+    crumb="Terms"
+    title="Terms and conditions"
+    subtitle="The rules for using ArenaX."
     image="/art/bg-terms.webp"
     sections={SECTIONS}
-    help={{ title: 'Questions Regarding Terms?', text: 'Our compliance desk is available 24/7 to answer eligibility and security questions.' }}
+    help={{ title: 'Questions about these terms?', text: 'Email us and we will reply.' }}
   />
 );
 

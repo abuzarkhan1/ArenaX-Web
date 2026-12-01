@@ -181,10 +181,10 @@ describe('Tier 4: Real-World Scenarios Suite', () => {
       assert.ok(downloadTarget.endsWith('ArenaX.apk'));
 
       // Step 6: User queries support team via WhatsApp button
-      const supportPhone = '+923367135319';
+      const supportPhone = '+923169503739';
       const waUrl = `https://wa.me/${supportPhone}`;
-      assert.equal(supportPhone, '+923367135319');
-      assert.ok(waUrl.includes('wa.me/+923367135319'));
+      assert.equal(supportPhone, '+923169503739');
+      assert.ok(waUrl.includes('wa.me/+923169503739'));
 
       // Step 7: Verifies all standalone page destinations exist in router registry
       const standaloneViews = ['/about', '/faq', '/contact', '/terms', '/privacy', '/refund-policy', '/fair-play'];

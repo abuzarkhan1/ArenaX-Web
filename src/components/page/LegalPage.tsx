@@ -15,7 +15,7 @@ interface LegalPageProps {
   seo: { title: string; description: string; canonical: string };
   crumb: string;
   title: string;
-  highlight: string;
+  highlight?: string;
   subtitle: string;
   image: string;
   sections: LegalSection[];
@@ -25,8 +25,8 @@ interface LegalPageProps {
 const DIRECTORY = [
   { to: '/terms', label: 'Terms of Service' },
   { to: '/privacy', label: 'Privacy Policy' },
-  { to: '/refund-policy', label: '100% Refund Policy' },
-  { to: '/fair-play', label: 'Fair Play & Anti-Cheat' },
+  { to: '/refund-policy', label: 'Refund Policy' },
+  { to: '/fair-play', label: 'Fair Play' },
 ];
 
 /** Bullet list used inside legal section bodies. */

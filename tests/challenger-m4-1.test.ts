@@ -58,7 +58,7 @@ describe('Adversarial Challenger Suite: Milestone 4 (Negative Invariants, Intera
 
     it('verifies click handler target and official WhatsApp URL', () => {
       assert.ok(whatsappSrc.includes("https://wa.me/"), 'Must target wa.me endpoint');
-      assert.ok(whatsappSrc.includes('+923367135319'), 'Must target official helpline +923367135319');
+      assert.ok(whatsappSrc.includes('+923169503739'), 'Must target official helpline +923169503739');
       assert.ok(whatsappSrc.includes("'_blank'"), 'Must open in new tab with _blank');
     });
   });
@@ -147,7 +147,7 @@ describe('Adversarial Challenger Suite: Milestone 4 (Negative Invariants, Intera
     });
 
     it('verifies Contact.tsx WhatsApp external link has target="_blank" and rel="noopener noreferrer"', () => {
-      const waAnchorMatch = /<a\s+[^>]*href=["']https:\/\/wa\.me\/\+923367135319["'][^>]*>/i.exec(contactSrc);
+      const waAnchorMatch = /<a\s+[^>]*href=["']https:\/\/wa\.me\/\+923169503739["'][^>]*>/i.exec(contactSrc);
       assert.ok(waAnchorMatch, 'Contact.tsx must contain WhatsApp link');
       assert.ok(waAnchorMatch[0].includes('target="_blank"'), 'Contact WhatsApp link must have target="_blank"');
       assert.ok(waAnchorMatch[0].includes('rel="noopener noreferrer"'), 'Contact WhatsApp link must have rel="noopener noreferrer"');

@@ -233,7 +233,7 @@ describe('Adversarial Challenger Suite M4-2: Tokens, Syntax Balance & Copy Parit
       const wa = m4Components.find((c) => c.name === 'WhatsAppButton.tsx')!.source;
 
       it('preserves phone number and click action', () => {
-        assert.ok(wa.includes('+923367135319'), 'WhatsApp phone number');
+        assert.ok(wa.includes('+923169503739'), 'WhatsApp phone number');
         assert.ok(wa.includes('https://wa.me/'), 'wa.me url format');
         assert.ok(wa.includes('_blank'), 'Opens in new tab');
       });
@@ -337,7 +337,7 @@ describe('Adversarial Challenger Suite M4-2: Tokens, Syntax Balance & Copy Parit
         assert.ok(faq.includes('24/7'), '24/7 availability');
         assert.ok(faq.includes('Chat on WhatsApp'), 'WhatsApp CTA button');
         assert.ok(faq.includes('Email Support'), 'Email CTA button');
-        assert.ok(faq.includes('https://wa.me/+923367135319'), 'WhatsApp URL');
+        assert.ok(faq.includes('https://wa.me/+923169503739'), 'WhatsApp URL');
         assert.ok(faq.includes('mailto:arenasupport@gmail.com'), 'Email mailto');
       });
     });
@@ -357,7 +357,7 @@ describe('Adversarial Challenger Suite M4-2: Tokens, Syntax Balance & Copy Parit
 
       it('preserves 3 channel cards', () => {
         assert.ok(contact.includes('Email Support') && contact.includes('arenasupport@gmail.com'), 'Email channel');
-        assert.ok(contact.includes('WhatsApp Live Support') && contact.includes('+92 336 7135319'), 'WhatsApp channel');
+        assert.ok(contact.includes('WhatsApp Live Support') && contact.includes('+92 316 9503739'), 'WhatsApp channel');
         assert.ok(contact.includes('Helpdesk Availability') && contact.includes('Monday – Sunday (24/7 PKT)'), 'Availability channel');
       });
 

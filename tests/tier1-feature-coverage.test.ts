@@ -65,7 +65,7 @@ describe('Tier 1: Comprehensive Feature Coverage (Features 1–20)', () => {
     const src = readComponentSource('WhatsAppButton.tsx');
 
     it('configures WhatsApp link with Pakistan international phone number and URL opening', () => {
-      assert.ok(src.includes('+923367135319'), 'Must include +923367135319 phone number');
+      assert.ok(src.includes('+923169503739'), 'Must include +923169503739 phone number');
       assert.ok(src.includes('wa.me'), 'Must open link via wa.me');
       assert.ok(src.includes('fixed'), 'WhatsApp button must be fixed floating');
     });

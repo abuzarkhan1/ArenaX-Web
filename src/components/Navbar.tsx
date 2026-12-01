@@ -15,14 +15,14 @@ interface NavItem {
 
 const NAV_ITEMS: NavItem[] = [
   { id: 'tournaments', label: 'Tournaments', isSection: true },
-  { id: 'organizers', label: 'Organizers', isSection: true },
-  { id: 'how-it-works', label: 'How It Works', isSection: true },
+  { id: 'organizers', label: 'Organizers', path: '/organizers' },
+  { id: 'how-it-works', label: 'How it works', isSection: true },
   { id: 'games', label: 'Games', path: '/games' },
   { id: 'faq', label: 'FAQs', path: '/faq' },
 ];
 
 // Scroll-spy anchor set, kept in sync with the sections rendered on the home page.
-const sections = ['tournaments', 'organizers', 'how-it-works'];
+const sections = ['tournaments', 'how-it-works'];
 
 // Prestige UI "navbar-condense" hysteresis: condense past 40px, expand again
 // only near the very top so a pointer resting on the threshold never flickers.
@@ -251,15 +251,16 @@ export const Navbar = () => {
   return (
     <MotionConfig reducedMotion="user">
       <header ref={headerRef} className="fixed inset-x-0 top-0 z-50 w-full">
+        <div
+          className={cn(
+            'w-full border-b transition-[background-color,border-color] duration-300 motion-reduce:transition-none',
+            condensed || mobileMenuOpen
+              ? 'border-white/[0.07] bg-[#0F0F10]/85 backdrop-blur-xl'
+              : 'border-transparent bg-gradient-to-b from-black/50 to-transparent'
+          )}
+        >
         <div className="mx-auto w-full max-w-[1200px] px-5 sm:px-6">
-          <div
-            className={cn(
-              'relative mx-auto flex h-16 items-center justify-between gap-4 border transition-[max-width,transform,padding,border-radius,background-color,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none',
-              condensed || mobileMenuOpen
-                ? 'translate-y-3 max-w-[960px] rounded-2xl border-white/[0.08] bg-[#161616]/85 pl-4 pr-2 shadow-[0_1px_2px_rgba(0,0,0,0.45),0_18px_48px_-16px_rgba(0,0,0,0.85)] backdrop-blur-xl'
-                : 'translate-y-1 max-w-[1200px] rounded-none border-transparent bg-transparent px-1 shadow-none'
-            )}
-          >
+          <div className="relative mx-auto flex h-[68px] items-center justify-between gap-4">
             {/* Brand lockup */}
             <Link
               to="/"
@@ -270,22 +271,20 @@ export const Navbar = () => {
               }}
               className={cn('inline-flex shrink-0 items-center gap-2.5 rounded-lg', ring)}
             >
-              <span className="relative grid h-9 w-9 place-items-center overflow-hidden rounded-[10px] border border-white/[0.1] bg-[#141715] shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_8px_20px_-12px_rgba(62,207,142,0.6)]">
-                <img
-                  src="/logo.webp"
-                  alt=""
-                  width={30}
-                  height={30}
-                  className="h-[30px] w-[30px] object-contain"
-                />
-              </span>
+              <img
+                src="/logo.webp"
+                alt=""
+                width={34}
+                height={34}
+                className="h-[34px] w-[34px] object-contain [filter:drop-shadow(0_0_10px_rgba(62,207,142,0.45))]"
+              />
               <span className="font-['Barlow_Condensed'] text-[1.6rem] font-extrabold uppercase leading-none tracking-[0.02em] text-[#F4F4F4]">
                 Arena<span className="text-[#3ECF8E]">X</span>
               </span>
             </Link>
 
             {/* Desktop navigation â€” quiet text rail that rides the condense */}
-            <nav aria-label="Primary" className="hidden lg:flex items-center gap-0.5">
+            <nav aria-label="Primary" className="hidden lg:flex items-center">
               {NAV_ITEMS.map((item) => {
                 const active = isItemActive(item);
                 return (
@@ -295,14 +294,19 @@ export const Navbar = () => {
                     onClick={() => handleNavClick(item)}
                     aria-current={active ? 'page' : undefined}
                     className={cn(
-                      'whitespace-nowrap rounded-full px-3.5 py-2 text-[12px] font-bold uppercase tracking-[0.12em] transition-colors duration-200',
-                      active
-                        ? 'bg-[#3ECF8E]/[0.1] text-[#3ECF8E]'
-                        : 'text-[#A1A1A6] hover:bg-white/[0.05] hover:text-[#F4F4F4]',
+                      'group relative whitespace-nowrap rounded-md px-4 py-2 text-[15px] font-medium tracking-[-0.01em] transition-colors duration-200',
+                      active ? 'text-[#F4F4F4]' : 'text-[#9A9AA2] hover:text-[#F4F4F4]',
                       ring
                     )}
                   >
                     {item.label}
+                    <span
+                      aria-hidden="true"
+                      className={cn(
+                        'absolute inset-x-4 -bottom-[3px] h-[2px] origin-left rounded-full bg-[#3ECF8E] transition-transform duration-300',
+                        active ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100 group-hover:bg-white/40'
+                      )}
+                    />
                   </button>
                 );
               })}
@@ -313,10 +317,13 @@ export const Navbar = () => {
               <button
                 type="button"
                 onClick={handleDownloadClick}
-                className="ag-btn ag-btn--sm ag-btn--nav hidden sm:inline-flex"
+                className={cn(
+                  'hidden h-10 items-center gap-2 rounded-full border border-[#3ECF8E]/50 bg-[#3ECF8E]/[0.08] px-5 text-[14px] font-semibold tracking-[-0.01em] text-[#3ECF8E] transition-colors duration-200 hover:border-[#3ECF8E] hover:bg-[#3ECF8E] hover:text-[#06170F] sm:inline-flex',
+                  ring
+                )}
               >
                 <DownloadCloud className="h-4 w-4" strokeWidth={2.25} />
-                Download App
+                Get the app
               </button>
 
               <button
@@ -458,6 +465,7 @@ export const Navbar = () => {
               ) : null}
             </AnimatePresence>
           </div>
+        </div>
         </div>
       </header>
     </MotionConfig>

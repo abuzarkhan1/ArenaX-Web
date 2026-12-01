@@ -1,7 +1,7 @@
 import { MessageCircle } from 'lucide-react';
 
 export const WhatsAppButton = () => {
-  const whatsappNumber = '+923367135319';
+  const whatsappNumber = '+923169503739';
 
   const handleClick = () => {
     window.open(`https://wa.me/${whatsappNumber}`, '_blank');
@@ -10,7 +10,7 @@ export const WhatsAppButton = () => {
   return (
     <div className="group/label fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] right-[calc(1rem+env(safe-area-inset-right))] z-40 sm:bottom-6 sm:right-6">
       {/* Desktop hover label */}
-      <span className="pointer-events-none absolute right-full top-1/2 mr-3 hidden -translate-y-1/2 translate-x-1 items-center whitespace-nowrap rounded-full border border-white/[0.08] bg-[#171717]/95 px-3.5 py-2 font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-[#EDEDED] opacity-0 shadow-[0_12px_28px_rgba(0,0,0,0.5)] backdrop-blur-md transition-all duration-200 group-hover/label:translate-x-0 group-hover/label:opacity-100 sm:flex">
+      <span className="pointer-events-none absolute right-full top-1/2 mr-3 hidden -translate-y-1/2 translate-x-1 items-center whitespace-nowrap rounded-full border border-white/[0.08] bg-[#171717]/95 px-3.5 py-2 text-[13px] font-medium text-[#EDEDED] opacity-0 shadow-[0_12px_28px_rgba(0,0,0,0.5)] backdrop-blur-md transition-all duration-200 group-hover/label:translate-x-0 group-hover/label:opacity-100 sm:flex">
         <span className="mr-1.5 h-1.5 w-1.5 rounded-full bg-[#3ECF8E]" />
         ArenaX Support
       </span>

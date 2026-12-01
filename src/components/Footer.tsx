@@ -3,7 +3,7 @@ import { ArrowUp, ArrowUpRight, Download } from 'lucide-react';
 import { trackDownload } from '../utils/analytics';
 import { APK_FILE, APK_URL, APP_VERSION } from '../data/app';
 
-const NAV = [['Games', '/games'], ['Organizers', '/organizers'], ['About', '/about'], ['Careers', '/careers'], ['FAQs', '/faq'], ['Support', '/contact']];
+const NAV = [['Roadmap', '/games'], ['Organizers', '/organizers'], ['About', '/about'], ['Careers', '/careers'], ['FAQs', '/faq'], ['Support', '/contact']];
 const LEGAL = [['Terms', '/terms'], ['Privacy', '/privacy'], ['Refunds', '/refund-policy'], ['Fair play', '/fair-play']];
 const SOCIAL = [
   ['Instagram', 'https://www.instagram.com/arenaxbattlefield'],
